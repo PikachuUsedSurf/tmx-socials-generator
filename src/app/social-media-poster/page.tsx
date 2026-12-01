@@ -6,7 +6,6 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
-import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import {
@@ -17,9 +16,14 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Download, Check, Copy, ExternalLink, Send } from "lucide-react";
+import { ArrowLeft, Download, Check, Copy, ExternalLink, Send } from "lucide-react";
+import Link from "next/link";
 import { toast } from "@/hooks/use-toast";
-import { useSidebar } from "@/components/ui/sidebar";
+import { Segmented } from "@/components/shell/segmented";
+import { ColumnHandle } from "@/components/shell/column-handle";
+import { useResizableColumns, type ColumnLimits } from "@/hooks/use-resizable-columns";
+import { DEFAULT_POSTER_STATE } from "@/lib/constants/poster-defaults";
+import { writePosterDraft, DRAFT_EVENT } from "@/lib/poster-draft";
 import {
   CropImageSelector,
   DateCircleEditor,
@@ -48,6 +52,15 @@ import { copyToClipboard } from "@/lib/utils/formatting";
 
 type PanelZone = PosterZone | "captions";
 
+// Side panels of the editor: resizable, saved per browser
+const COLUMN_DEFAULTS = { left: 320, right: 340 };
+const COLUMN_LIMITS: ColumnLimits = {
+  left: { min: 232, max: 560 },
+  right: { min: 280, max: 600 },
+  middleMin: 360,
+  gutter: 14,
+};
+
 const TOOLBAR_ZONES: { zone: PanelZone; label: string }[] = [
   { zone: "header", label: "Header" },
   { zone: "heading", label: "Heading" },
@@ -74,46 +87,16 @@ const App: React.FC = () => {
     "captions",
   );
 
-  // Collapse the app sidebar on entry so the editor gets the full width
-  const { setOpen: setSidebarOpen } = useSidebar();
-  useEffect(() => {
-    setSidebarOpen(false);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
   // State for poster visual elements
-  const [posterState, setPosterState] = useState<PosterState>({
-    topText:
-      "JAMHURI YA MUUNGANO WA TANZANIA\nWIZARA YA FEDHA\nSOKO LA BIDHAA TANZANIA",
-    heading: { content: "DENGU", position: { x: 54, y: 465 } },
-    paragraph: {
-      content:
-        "TMX, COPRA, TCDC, WRRB na Serikali ya Mikoa ya **Singida, na Dodoma** Zinawataarifu Wanunuzi na Wadau wote kushiriki mnada wa zao la dengu Mikoa ya **Singida, na Dodoma**.\n\nMnada utafanyika **Jumatano**, tarehe **23/07/2025** Kuanzia **Saa Nne na nusu Asubuhi** Kwa njia ya Kidijitali.\n\nKaribuni wote",
-      position: { x: 54, y: 560 },
-    },
-    backgroundImage: "/images/logos/tmx-logo.png",
-    backgroundStyle: { objectFit: "cover", objectPosition: "center center" },
-    headerFooterBackgroundColor: "#fefadf",
-    dateCircle: {
-      position: { x: 162, y: 300 },
-      topText: { content: "Tarehe", position: { x: 100, y: 40 } },
-      mainText: { content: "23", position: { x: 100, y: 90 } },
-      bottomText: { content: "Julai\n2025", position: { x: 100, y: 160 } },
-    },
-    topLeftLogo: "/images/logos/government-logo.png",
-    topRightLogo: "/images/logos/tmx-logo.png",
-    footerLogos: [
-      "/images/logos/tmx-logo.png",
-      "/images/logos/wrrb-logo.png",
-      "/images/logos/copra-logo.png",
-      "/images/logos/tcdc-logo.png",
-    ],
-  });
+  const [posterState, setPosterState] = useState<PosterState>(() =>
+    structuredClone(DEFAULT_POSTER_STATE),
+  );
 
   const [downloadPosterState, setDownloadPosterState] =
     useState<PosterState | null>(null);
   const [isDownloading, setIsDownloading] = useState(false);
   const previewContainerRef = useRef<HTMLDivElement>(null);
+  const columns = useResizableColumns("tmx.posterColumns", COLUMN_DEFAULTS, COLUMN_LIMITS);
   const [previewScale, setPreviewScale] = useState(1);
 
   // State for social media content generation
@@ -122,6 +105,14 @@ const App: React.FC = () => {
     facebook: "",
     instagram: "",
   });
+
+  // Save the auction inputs for the hub's poster proof and caption card
+  useEffect(() => {
+    // only once the poster has an auction: opening the tool alone keeps the hub's last poster
+    if (!date || (!crop && locations.length === 0)) return;
+    writePosterDraft({ locations, crop, date, time, language });
+    window.dispatchEvent(new Event(DRAFT_EVENT));
+  }, [locations, crop, date, time, language]);
 
   // Auto-generate and apply poster wording whenever locations/crop/date/time/language change
   useEffect(() => {
@@ -160,10 +151,14 @@ const App: React.FC = () => {
     }
   }, []);
 
+  // rescale whenever the preview's own column changes width (window resize or a dragged panel)
   useEffect(() => {
     updateScale();
-    window.addEventListener("resize", updateScale);
-    return () => window.removeEventListener("resize", updateScale);
+    const el = previewContainerRef.current;
+    if (!el) return;
+    const ro = new ResizeObserver(updateScale);
+    ro.observe(el);
+    return () => ro.disconnect();
   }, [updateScale]);
 
   const handleStateChange = useCallback(
@@ -341,6 +336,14 @@ const App: React.FC = () => {
     }
   };
 
+  const posterStatus: { tone: "positive" | "warning"; label: string } = !crop
+    ? { tone: "warning", label: "Needs crop" }
+    : locations.length === 0
+      ? { tone: "warning", label: "Needs region" }
+      : !date
+        ? { tone: "warning", label: "Needs date" }
+        : { tone: "positive", label: "Ready to download" };
+
   const handleFooterLogoChange = (index: number, value: string | null) => {
     const newLogos = [...posterState.footerLogos];
     if (value === null) {
@@ -369,8 +372,47 @@ const App: React.FC = () => {
         )}
       </div>
 
-      <div className="max-w-screen mx-auto flex flex-col gap-4 sm:gap-6">
-        <div className="grid grid-cols-1 lg:grid-cols-[300px_1fr_320px] gap-4 sm:gap-6 items-start">
+      <div className="tc-objectbar">
+        <Link href="/" className="tc-btn" data-variant="icon" aria-label="Back to tools">
+          <ArrowLeft aria-hidden="true" />
+        </Link>
+        <h1>Social media poster</h1>
+        <span className="tc-pill" data-tone={posterStatus.tone}>
+          {posterStatus.label}
+        </span>
+        <span className="tc-spacer" />
+        <Segmented
+          label="Poster language"
+          options={[
+            { value: "sw", label: "Kiswahili" },
+            { value: "en", label: "English" },
+          ]}
+          value={language}
+          onChange={setLanguage}
+        />
+        <span className="tc-divider tc-hide-compact" />
+        <Button
+          onClick={handleDownload}
+          disabled={isDownloading || !crop}
+          title={crop ? undefined : "Pick a crop first"}
+        >
+          <Download aria-hidden="true" />
+          {isDownloading ? "Saving…" : "Download EN & SW"}
+        </Button>
+      </div>
+
+      <div>
+        <div
+          className="tc-workspace"
+          data-resizable=""
+          ref={columns.containerRef}
+          style={
+            {
+              "--col-left": `${columns.sizes.left}px`,
+              "--col-right": `${columns.sizes.right}px`,
+            } as React.CSSProperties
+          }
+        >
           {/* Details panel: locations & crop, always shown — every option visible, nothing to scroll */}
           <Card>
             <CardHeader>
@@ -384,19 +426,20 @@ const App: React.FC = () => {
                     {locations.length} selected
                   </span>
                 </div>
-                <div className="flex flex-wrap gap-1.5 rounded-md border p-2.5">
+                <div className="tc-chips" role="group" aria-label="Locations">
                   {AVAILABLE_LOCATIONS.map((location) => {
                     const isSelected = locations.includes(location);
                     return (
-                      <Badge
+                      <button
+                        type="button"
                         key={location}
-                        variant={isSelected ? "default" : "outline"}
-                        className="cursor-pointer select-none transition-colors"
+                        className="tc-chip"
+                        aria-pressed={isSelected}
                         onClick={() => toggleLocation(location)}
                       >
-                        {isSelected && <Check className="mr-1 h-3 w-3" />}
+                        {isSelected && <Check aria-hidden="true" />}
                         {location}
-                      </Badge>
+                      </button>
                     );
                   })}
                 </div>
@@ -404,19 +447,20 @@ const App: React.FC = () => {
 
               <div>
                 <Label className="text-sm font-medium mb-2 block">Crop</Label>
-                <div className="flex flex-wrap gap-1.5 rounded-md border p-2.5">
+                <div className="tc-chips" role="group" aria-label="Crop">
                   {CROPS.map((cropName) => {
                     const isSelected = crop === cropName;
                     return (
-                      <Badge
+                      <button
+                        type="button"
                         key={cropName}
-                        variant={isSelected ? "default" : "outline"}
-                        className="cursor-pointer select-none transition-colors"
+                        className="tc-chip"
+                        aria-pressed={isSelected}
                         onClick={() => toggleCrop(cropName)}
                       >
-                        {isSelected && <Check className="mr-1 h-3 w-3" />}
+                        {isSelected && <Check aria-hidden="true" />}
                         {CROP_NAMES_EN[cropName]}
-                      </Badge>
+                      </button>
                     );
                   })}
                 </div>
@@ -442,38 +486,30 @@ const App: React.FC = () => {
             </CardContent>
           </Card>
 
-          {/* Canvas stage: halftone ground, floating toolbar, click-to-edit poster */}
-          <div className="relative overflow-auto rounded-lg flex flex-col items-center py-8 px-4 min-h-[560px]">
-            <div
-              className="absolute inset-0 rounded-lg pointer-events-none"
-              style={{
-                backgroundImage:
-                  "radial-gradient(circle, rgba(255,255,255,0.06) 1.4px, transparent 1.6px)",
-                backgroundSize: "13px 13px",
-                backgroundColor: "#1c1c1a",
-              }}
-            />
+          <ColumnHandle
+            label="Resize the audience and crop panel"
+            value={columns.sizes.left}
+            min={COLUMN_LIMITS.left.min}
+            max={COLUMN_LIMITS.left.max}
+            direction={1}
+            onResize={(w) => columns.resize("left", w)}
+            onReset={() => columns.reset("left")}
+          />
 
-            <div className="relative z-10 flex flex-wrap justify-center gap-1 rounded-xl bg-[#232323] p-1.5 mb-6 shadow-lg">
-              {TOOLBAR_ZONES.map(({ zone, label }) => (
-                <button
-                  key={zone}
-                  type="button"
-                  onClick={() => setSelectedZone(zone)}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
-                    selectedZone === zone
-                      ? "bg-white text-[#171716]"
-                      : "text-white/60 hover:text-white"
-                  }`}
-                >
-                  {label}
-                </button>
-              ))}
+          {/* Preview well: the zone switcher above a click-to-edit poster, flat on the raised step */}
+          <div className="tc-stage">
+            <div style={{ marginBottom: 16, maxWidth: "100%", overflowX: "auto" }}>
+              <Segmented
+                label="Part of the poster to edit"
+                options={TOOLBAR_ZONES.map(({ zone, label }) => ({ value: zone, label }))}
+                value={selectedZone ?? ("" as PanelZone)}
+                onChange={(zone) => setSelectedZone(zone)}
+              />
             </div>
 
             <div
               ref={previewContainerRef}
-              className="relative z-10 w-full max-w-[560px] mx-auto"
+              className="relative z-10 w-full max-w-[760px] mx-auto"
               style={{ aspectRatio: "1 / 1" }}
             >
               <div className="w-full h-full flex justify-center items-center overflow-hidden">
@@ -482,7 +518,6 @@ const App: React.FC = () => {
                     transform: `scale(${previewScale})`,
                     transformOrigin: "center center",
                   }}
-                  className="shadow-2xl"
                 >
                   <PosterCanvas
                     {...posterState}
@@ -496,45 +531,23 @@ const App: React.FC = () => {
               </div>
             </div>
 
-            <div className="relative z-10 text-xs text-white/40 mt-6 text-center max-w-md">
-              Click any part of the poster to edit it right there, or use the
-              toolbar above.
+            <div className="tc-stage-overlay tc-num">
+              {POSTER_WIDTH} × {POSTER_HEIGHT} px · {Math.round(previewScale * 100)}%
             </div>
           </div>
 
-          {/* Language + download, sized to sit above the properties panel */}
-          <div className="flex flex-col gap-3">
-            <div className="flex items-center justify-end gap-2">
-              <div className="flex rounded-lg overflow-hidden border">
-                <button
-                  type="button"
-                  onClick={() => setLanguage("sw")}
-                  className={`px-3 py-2 text-xs font-semibold transition-colors ${
-                    language === "sw"
-                      ? "bg-primary text-primary-foreground"
-                      : "text-muted-foreground hover:text-foreground"
-                  }`}
-                >
-                  SW
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setLanguage("en")}
-                  className={`px-3 py-2 text-xs font-semibold transition-colors ${
-                    language === "en"
-                      ? "bg-primary text-primary-foreground"
-                      : "text-muted-foreground hover:text-foreground"
-                  }`}
-                >
-                  EN
-                </button>
-              </div>
-              <Button onClick={handleDownload} disabled={isDownloading} size="sm">
-                <Download className="mr-2 h-4 w-4" />
-                {isDownloading ? "Downloading..." : "Download EN & SW"}
-              </Button>
-            </div>
+          <ColumnHandle
+            label="Resize the properties and captions panel"
+            value={columns.sizes.right}
+            min={COLUMN_LIMITS.right.min}
+            max={COLUMN_LIMITS.right.max}
+            direction={-1}
+            onResize={(w) => columns.resize("right", w)}
+            onReset={() => columns.reset("right")}
+          />
 
+          {/* Properties panel, bound to the selected part of the poster */}
+          <div className="flex flex-col gap-3 min-w-0">
             {/* Properties panel: bound to whatever is selected */}
             <Card>
               <CardContent className="pt-6">

@@ -1,12 +1,20 @@
+import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
 import SocialMediaTitleGenerator from "@/components/SocialMediaTitleGenerator";
 
+// The view answers: what do I paste on YouTube, Facebook and Instagram for this auction?
 export default function SocialMediaGeneratorPage() {
   return (
-    <div className="container mx-auto px-4 sm:px-8 md:px-16 lg:px-24 py-10">
-      <h1 className="text-3xl font-bold mb-6 text-center">
-        TMX Social Media Content Generator
-      </h1>
-      <SocialMediaTitleGenerator />
-    </div>
+    <>
+      <div className="tc-objectbar">
+        <Link href="/" className="tc-btn" data-variant="icon" aria-label="Back to tools">
+          <ArrowLeft aria-hidden="true" />
+        </Link>
+        <h1>Content generator</h1>
+      </div>
+      <div style={{ maxWidth: 1162 }}>
+        <SocialMediaTitleGenerator />
+      </div>
+    </>
   );
 }

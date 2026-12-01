@@ -1,36 +1,37 @@
 import "./globals.css";
-import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
-import { AppSidebar } from "@/components/app-sidebar";
-import { Breadcrumb } from "@/components/breadcrumbs";
+import type { Metadata } from "next";
 import { ThemeProvider } from "@/components/theme-provider";
-import { ThemeToggle } from "@/components/theme-toggle";
-import { HeaderBreadcrumb } from "@/components/header-breadcrumb";
 import { Toaster } from "@/components/ui/toaster";
+import { AppShell } from "@/components/shell/app-shell";
+import { getCommits } from "@/lib/github";
+import packageJson from "../../package.json";
 
-export default function RootLayout({
+export const metadata: Metadata = {
+  title: "TMX Content Generator",
+  description: "Posters, captions and price tables for TMX auctions",
+};
+
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const commits = await getCommits(1, { includeMerges: true });
+  const latest = commits?.[0] ?? null;
+
   return (
     <html lang="en" suppressHydrationWarning>
       <body>
         <ThemeProvider>
-          <SidebarProvider>
-            <div className="flex w-screen h-screen">
-              <AppSidebar />
-              <div className="flex flex-col flex-1 overflow-hidden">
-                <header className="flex items-center gap-2 p-4 border-b">
-                  <SidebarTrigger />
-                  <HeaderBreadcrumb />
-                  <div className="ml-auto">
-                    <ThemeToggle />
-                  </div>
-                </header>
-                <main className="flex-1 overflow-auto p-6">{children}</main>
-              </div>
-            </div>
-          </SidebarProvider>
+          <AppShell
+            build={{
+              version: packageJson.version,
+              sha: latest ? latest.sha.slice(0, 7) : null,
+              url: latest ? latest.html_url : null,
+            }}
+          >
+            {children}
+          </AppShell>
           <Toaster />
         </ThemeProvider>
       </body>

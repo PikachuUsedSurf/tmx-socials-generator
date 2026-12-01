@@ -1,0 +1,330 @@
+{
+  "version": 1,
+  "foundation": {
+    "strategy": "extend",
+    "existingAssets": [
+      "public/images/tmx-logo.png",
+      "public/images/tmxlogo.png",
+      "public/images/tmx.svg",
+      "public/images/cbt-logo.png",
+      "public/images/copra-logo.png",
+      "public/images/tcb-logo.png",
+      "public/images/tcdc-logo.png",
+      "public/images/wrrb-logo.png",
+      "public/images/government-logo.png",
+      "public/images/crop/ (cashew, chickpeas, cocoa and other crop photos)",
+      "public/images/backgrounds/",
+      "src/app/globals.css (HSL token theme, light and dark)",
+      "src/components/app-sidebar.tsx",
+      "src/components/ui (shadcn sidebar, card, badge, tabs, select, slider, toast)"
+    ],
+    "assetActions": [
+      {
+        "asset": "public/images/tmx.svg, tmx-logo.png, tmxlogo.png",
+        "action": "protect",
+        "reason": "These are the official TMX PLC logos (green #359a46, gold #ba9d30, maize yellow #ffc809). Posters and the brand depend on them, so they are never recoloured or redrawn."
+      },
+      {
+        "asset": "Partner logos (CBT, COPRA, TCB, TCDC, WRRB, government)",
+        "action": "protect",
+        "reason": "They are part of the poster output, which the brief says must not be restyled."
+      },
+      {
+        "asset": "public/images/crop/* and backgrounds/*",
+        "action": "preserve",
+        "reason": "These are real product imagery. Crop photos appear as thumbnails in tool rows and the poster palette, and backgrounds stay poster-only."
+      },
+      {
+        "asset": "Shell product mark",
+        "action": "create",
+        "reason": "The shell needs a small mark in the accent. It will be a simple maize-cob symbol (kernel grid inside a husk outline) taken from the logo's own object and set beside the 'TMX Content Generator' name. It is not a black square with a letter, and the logo file itself is not altered."
+      },
+      {
+        "asset": "src/app/globals.css warm monochrome theme",
+        "action": "evolve",
+        "reason": "The HSL variable mechanism and the light and dark themes are kept. Values move to the sheet's true-black dark theme, and the light theme maps to the study defaults with the same TMX green on data."
+      },
+      {
+        "asset": "Pastel chart accents (#1F6C9F, #346538, #956400, #9F2F2D)",
+        "action": "retire",
+        "reason": "The sheet allows one data hue, and four pastels across charts is the flagged rainbow. Red survives only as the negative status."
+      },
+      {
+        "asset": "Charcoal sidebar rail",
+        "action": "retire",
+        "reason": "In the ruled T-frame shell the sidebar, top bar and page share one ground, divided by 1px rules."
+      }
+    ],
+    "lockedDecisions": [
+      "The TMX logo files are used unaltered, and the brand green #359a46 is the source of the one data hue",
+      "Light and dark themes both stay, driven by the HSL CSS variables in src/app/globals.css (brief constraint)",
+      "Poster and caption output artwork keeps its own styling, and the UI chrome never restyles it",
+      "Next.js 16 App Router, Tailwind v4, shadcn/Radix, lucide-react and framer-motion stay, with all routes and generation logic unchanged",
+      "Inter is the only interface family (no existing brand typeface was found in the project)"
+    ],
+    "assumptions": [
+      "Dark (true-black flat) is the designed default theme per the dealt sheet. Light keeps parity using the study's light defaults (§9.5) with the same green on data, because the brief requires both themes.",
+      "The data hue is the TMX green lifted from #359a46 to #3fae52 so it holds 4.5:1 on the #2a2a2a nested panel. The logo itself keeps #359a46.",
+      "The gold #ba9d30 and maize #ffc809 are not used in chrome, because they would clash with the warning amber and break the colour budget. They live only in the logo and posters.",
+      "The poster and caption tools use the sheet's builder-canvas pattern (palette of properties plus a flat preview well), and price and region tables use the list rules."
+    ]
+  },
+  "creativeDirection": {
+    "summary": "Face: the brand's own hue on the data. The dealt lime becomes TMX green (#3fae52, from the logo's #359a46), and it is the only hue on data and the positive status. It is set on a true-black, flat, elevation-by-lightness shell with an inverted white pill as the primary action. This is a quiet night-shift workbench for an exchange's comms desk, where the only colour is the green of the crop and the market.",
+    "traits": [
+      {
+        "quality": "Exchange-grade calm: true black, flat steps of grey, numbers in tabular Inter",
+        "boundary": "not a navy or slate 'trading terminal' with glow or ticker theatrics"
+      },
+      {
+        "quality": "Production-desk directness: the poster and captions are the product, shown large and real",
+        "boundary": "not a gallery or marketing hero around the tools"
+      },
+      {
+        "quality": "Rooted in TMX: green from the logo on data, a maize-cob mark, crops as thumbnails",
+        "boundary": "not a rebrand: the logo, gold and maize stay in the logo and posters only"
+      }
+    ],
+    "productiveTension": "An agricultural brand of green, gold and maize sits in a severe true-black software shell. The warmth comes only through the crop photos, the maize mark and one green on data, so the chrome stays neutral and the content carries the identity.",
+    "signatureDevice": {
+      "description": "The poster proof: the real generated auction poster rendered at its true export aspect ratio on a #2a2a2a nested well. A key-value rail beside it lists the crop, region code, auction venue, date and language on a 32px pitch with tabular values, and a 3px TMX-green edge marks the field currently being edited. On the hub, the poster proof leads the Create group as the largest card, showing the poster tool's default proof beside its 'Open poster' action.",
+      "status": "candidate",
+      "invariants": [
+        "The poster is shown at its true aspect ratio and never cropped, tinted or restyled",
+        "The proof sits on the --raised well with no border, shadow or frame chrome",
+        "Key-value rows are 32px pitch, labels #b4b4b4 on the left and values in tabular ink on the right",
+        "TMX green appears only as the 3px edge on the active field or a changed value, never as a fill",
+        "The same proof component is used on the hub card and in the poster tool"
+      ]
+    },
+    "restraint": "Colour stays at or under 3% of pixels: TMX green only on data marks, the active poster field and positive pills. Buttons, tabs and nav stay greyscale, and the primary is a white pill with black text. Cards have no border and no shadow, and elevation is a lightness step only. A KPI is type only.",
+    "avoid": [
+      "Navy or slate dark themes",
+      "Glow, neon borders, gradients, glass or shadows at rest",
+      "Green on buttons, tabs, nav or the active sidebar item",
+      "A hue per chart or the retired pastel set",
+      "Icons in tinted squares or circles on tool cards or KPIs",
+      "Sparklines on KPIs",
+      "'Welcome back' greetings or a hero header",
+      "Gold or maize yellow in chrome",
+      "A 64px top bar left blank across its width",
+      "Uppercase tracked labels, zebra tables and header bands"
+    ]
+  },
+  "colorPalette": [
+    {
+      "name": "ground",
+      "value": "#000000",
+      "usage": "The shared ground of the sidebar, top bar and page (the sheet's studied black, kept because the content images bring the warmth)"
+    },
+    {
+      "name": "surface",
+      "value": "#111111",
+      "usage": "Cards and panels: tool cards, the What's new feed, the properties panel and tables, separated by lightness alone"
+    },
+    {
+      "name": "raised",
+      "value": "#2a2a2a",
+      "usage": "Nested panels: the poster proof well, the caption preview well, key-value wells, inputs inside panels and hovered rows"
+    },
+    {
+      "name": "border",
+      "value": "#1a1a1a",
+      "usage": "Structural 1px rules for the sidebar edge, the top bar bottom rule and the full-height switcher divider"
+    },
+    {
+      "name": "rule",
+      "value": "#161616",
+      "usage": "Row rules inside tables and the commit feed"
+    },
+    {
+      "name": "control",
+      "value": "#444444",
+      "usage": "1px outlines for secondary buttons, selects, inputs and toggles, so outlined controls read as clickable"
+    },
+    {
+      "name": "text",
+      "value": "#ffffff",
+      "usage": "Primary text, KPI figures, the active nav label and the primary pill fill"
+    },
+    {
+      "name": "muted",
+      "value": "#b4b4b4",
+      "usage": "Secondary text: descriptions, labels and table headers (about 9:1 on #111)"
+    },
+    {
+      "name": "faint",
+      "value": "#949494",
+      "usage": "Meta: commit dates, SHAs, placeholders, axis ticks and the version (4.5:1 or more on #2a2a2a)"
+    },
+    {
+      "name": "accent",
+      "value": "#3fae52",
+      "usage": "TMX green lifted from the logo's #359a46 for contrast (5.0:1 on #2a2a2a). It is the one data hue, used for the main price series, the active poster field edge and the selected chart period. It never touches buttons, tabs or nav."
+    },
+    {
+      "name": "positive",
+      "value": "#3fae52",
+      "usage": "Equals the accent because the brand hue is green: price rises, 'Copied', 'Downloaded', 'Ready'. A second green is not allowed."
+    },
+    {
+      "name": "negative",
+      "value": "#e5484d",
+      "usage": "Price falls, failed exports and validation errors on fields"
+    },
+    {
+      "name": "warning",
+      "value": "#e5a93b",
+      "usage": "Unsaved changes, missing poster fields and a stale GitHub feed, used only through its pill pair or as a small dot"
+    },
+    {
+      "name": "chart-1",
+      "value": "#3fae52",
+      "usage": "The main series in TMX green (the current auction's prices or the selected commodity)"
+    },
+    {
+      "name": "chart-2",
+      "value": "#e6e6e6",
+      "usage": "The comparison series (the previous auction) in near-white"
+    },
+    {
+      "name": "chart-3",
+      "value": "#6b6b6b",
+      "usage": "Context series and reference bands in grey"
+    },
+    {
+      "name": "pill-positive-bg",
+      "value": "#15291a",
+      "usage": "A dark tint of TMX green behind positive pill ink (for example 'Ready', 'Exported'), retinted from the sheet's lime tint"
+    },
+    {
+      "name": "pill-positive-ink",
+      "value": "#3fae52",
+      "usage": "Positive pill text, 5.6:1 or more on #15291a"
+    },
+    {
+      "name": "pill-negative-bg",
+      "value": "#2c1a20",
+      "usage": "The background for 'Failed' and 'Missing logo' pills"
+    },
+    {
+      "name": "pill-negative-ink",
+      "value": "#e5566f",
+      "usage": "Negative pill text"
+    },
+    {
+      "name": "pill-warning-bg",
+      "value": "#2b2414",
+      "usage": "The background for 'Unsaved' and 'Needs date' pills"
+    },
+    {
+      "name": "pill-warning-ink",
+      "value": "#e5a93b",
+      "usage": "Warning pill text"
+    },
+    {
+      "name": "pill-neutral-bg",
+      "value": "#222222",
+      "usage": "Neutral pills: language (EN/SW), platform (YouTube, Facebook, Instagram), version"
+    },
+    {
+      "name": "pill-neutral-ink",
+      "value": "#ffffff",
+      "usage": "Neutral pill text"
+    }
+  ],
+  "typefaces": [
+    {
+      "family": "Inter",
+      "source": "Google Fonts",
+      "roles": [
+        "interface",
+        "numbers (tabular-nums)"
+      ],
+      "weights": [
+        400,
+        500,
+        600
+      ]
+    }
+  ],
+  "interfaceDirection": "Shell: a ruled T-frame on one #000 ground. The sidebar is 220px wide, divided from the page by a 1px #1a1a1a rule, with the green maize-cob mark and 'TMX Content Generator' at 14/600 at its top. The 64px top bar has a 1px bottom rule. Navigation is on a 34px pitch with 16px grey outline lucide icons about 10px from the label and sentence-case group labels at 12px #949494: 'Create' (Social media poster, Content generator), 'Data' (Commodity prices, Region codes, Receipts) and 'Overview' (Dashboard). The active item is marked only by its label changing from #bbb to #fff, with no pill or bar. The top bar always carries real content: the breadcrumb and the current tool name at 16/600 on the left, a ⌘K tool search field in the middle-left, and at the right end, behind a full-height 1px divider, the theme toggle and the version and commit SHA as a compact switcher. The content gutter is 29px from the sidebar rule and the window edge. Density is medium, with one 14px gap horizontally and vertically, 22px panel padding, 80px rows in the commit feed and tool lists (48px rows in the price and region tables, with sticky headers on the surface and no band), and 36px controls. The one label style is 12-14px sentence case in #b4b4b4. Tool pages use the builder canvas: a 44px object bar (back arrow, tool name, a status pill such as 'Unsaved', then the language select, a secondary 'Copy' and the primary 'Download PNG' pill), a 232px properties palette and a flat preview well one step off the ground. Status pills are 20-22px at 12px/500: positive green on #15291a, negative #e5566f on #2c1a20, warning amber on #2b2414 and neutral white on #222. Control states: hover lifts the fill one step (#111 to #1c1c1c, raised #2a2a2a to #333), focus is a 2px #ffffff ring at a 2px offset, pressed darkens one step, and disabled sits at 40% opacity with no hover. On a phone, the top bar is 52px, the switcher is reduced to the mark, the sidebar becomes a full-screen menu sheet, and the properties panel stacks above the preview. Light theme: a #f9fafb ground, #ffffff surfaces, #e8e8e8 borders, #111 text, #5f6368 and #6b6b6b greys, a near-black primary, and the same green deepened to #247b50 for text, as in §9.5.",
+  "designTokens": {
+    "typeScale": {
+      "display": "20px",
+      "h1": "20px",
+      "h2": "16px",
+      "h3": "24px",
+      "body": "14px",
+      "small": "12px",
+      "label": "12px"
+    },
+    "radius": {
+      "scale": [
+        "12px",
+        "16px",
+        "20px"
+      ],
+      "pill": "999px"
+    },
+    "spacing": {
+      "section": "22px",
+      "gutter": "14px",
+      "stack": "14px"
+    },
+    "buttons": {
+      "primary": "An inverted pill: #ffffff fill, #000000 label at 14/500, 36px high, 999px radius, 16px horizontal padding, an optional 16px leading icon in black. Hover is #e6e6e6, there is no shadow, and it is never green. In light theme it is a #1d1f20 fill with a white label.",
+      "secondary": "A pill on the surface: #111111 fill (or transparent on raised), a 1px #444444 border, #ffffff label at 14/500, 36px high, 999px radius. Hover fills #1c1c1c."
+    },
+    "surfaces": "The ground is #000 and is shared by the sidebar, top bar and page. Cards are #111 with a 20px radius, no border and no shadow. Nested panels and preview wells are #2a2a2a at 16px or 12px. Lines are structural only (1px #1a1a1a shell rules and #161616 row rules) and never wrap a card. Nothing casts a shadow at rest. Only floating layers (menus, popovers, the ⌘K dialog, toasts, the mobile sheet) get a #1c1c1c fill with 0 12px 28px rgba(0,0,0,.5)."
+  },
+  "imageDirection": {
+    "summary": "The product shows only its own working imagery: the generated poster at its true aspect ratio, the crop photos as thumbnails, and partner logos where a poster uses them. Nothing decorative.",
+    "subjects": [
+      "Live poster proof from the Social media poster tool",
+      "Crop thumbnails (cashew, chickpeas, cocoa and others from public/images/crop) at 40px with a 10px radius in the poster palette and commodity rows",
+      "Partner logo chips (CBT, COPRA, TCB, TCDC, WRRB) at their natural colours in the poster properties panel",
+      "Commit authors as initials on a pale tint of their own hue (hues 60° apart, kept pale and out of chart legends)"
+    ],
+    "treatment": "Images sit flat on the #2a2a2a well with no frame, shadow, overlay or filter. Posters are never cropped, and thumbnails use object-fit cover with a consistent 10px radius.",
+    "avoid": [
+      "Stock photography",
+      "Illustrations or abstract shapes",
+      "Decorative hero imagery",
+      "Tinting or desaturating crop photos or logos",
+      "Background textures in the chrome"
+    ]
+  },
+  "motionDirection": {
+    "summary": "Motion is feedback only, with one shared pair across every view: 180ms with cubic-bezier(0.2, 0.8, 0.2, 1) (a strong ease-out), interruptible, and immediate under prefers-reduced-motion. Nothing performs an entrance.",
+    "principles": [
+      "Navigation feedback; triggered by hover or route change on a sidebar item; the label colour moves from #bbb to #fff and the route content swaps with no slide; 120-180ms; strong ease-out",
+      "Drawer and sheet opening; triggered by the sidebar collapse toggle, the mobile menu or the ⌘K dialog; the panel translates from its edge and the scrim fades, with focus moving in and returning to the trigger on Escape; 180-220ms; strong ease-out in, 150ms ease-in out",
+      "Tab and segmented selection; triggered by choosing a platform (YouTube, Facebook, Instagram) or a language; the selected grey indicator slides between options and the caption preview cross-fades; 160-200ms; strong ease-out",
+      "Preview update; triggered by changing a poster property; the proof cross-fades from the old render to the new one while the active field's 3px green edge stays fixed, with no scale or bounce; 120-180ms; strong ease-out",
+      "Filter and sort result change; triggered by search input or a column header click in the price and region tables; rows keep a stable identity and reorder with a short position transition, and the sort arrow rotates; 150-200ms; strong ease-out",
+      "Chart change; triggered only by selecting a commodity or period; the green series morphs on a fixed scale and values update in place with no count-up; 200-250ms; strong ease-out",
+      "Confirmation feedback; triggered by Copy or Download; the toast slides 8px up from the bottom right and the button label swaps to 'Copied' for 1.5s; 160-200ms; strong ease-out",
+      "Press and hover; triggered by pointer on cards, rows and buttons; the fill steps one lightness level and pressing darkens by one level; 120ms; strong ease-out"
+    ],
+    "avoid": [
+      "Entrance or scroll-reveal animations on load",
+      "Count-up numbers",
+      "Perpetual or looping decorative motion",
+      "Bounce, spring overshoot or scale-pop",
+      "Animating poster artwork itself",
+      "Replaying transitions on data refresh"
+    ]
+  },
+  "voice": {
+    "summary": "Plain, short, auction-desk words in sentence case, the way the comms team talks. Name the crop, the region, the auction and the platform, and say what happens next.",
+    "avoid": [
+      "Generic template nouns such as 'Items', 'Records', 'Status', 'Data' and 'Content' on their own",
+      "'Welcome back' or greetings",
+      "Exclamation marks and emoji",
+      "Marketing claims or invented usage numbers",
+      "Lorem or placeholder copy",
+      "Tracked uppercase labels"
+    ]
+  }
+}

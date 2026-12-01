@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -17,12 +16,6 @@ import {
   type TitleGeneratorContent,
 } from "@/lib/generators/title-generator";
 
-const transitionProps = {
-  type: "spring" as const,
-  stiffness: 500,
-  damping: 30,
-  mass: 0.5,
-};
 
 export default function SocialMediaTitleGenerator() {
   const [locations, setLocations] = useState<string[]>([]);
@@ -51,8 +44,8 @@ export default function SocialMediaTitleGenerator() {
   const generateContent = () => {
     if (locations.length === 0 || !crop || !date) {
       toast({
-        title: "Error",
-        description: "Please fill in all fields",
+        title: "Pick a region, a crop and a date",
+        description: "All three go into every title and caption.",
         variant: "destructive",
       });
       return;
@@ -71,15 +64,11 @@ export default function SocialMediaTitleGenerator() {
   };
 
   return (
-    <div className="w-auto mx-auto mt-10 p-6 bg-card rounded-lg border">
+    <div className="tc-card">
       <div className="flex flex-col gap-4">
         <div>
           <Label htmlFor="location">Locations</Label>
-          <motion.div
-            className="flex flex-wrap gap-2 mt-2"
-            layout
-            transition={transitionProps}
-          >
+          <div className="tc-chips">
             {AVAILABLE_LOCATIONS.map((location) => (
               <SelectablePill
                 key={location}
@@ -88,16 +77,12 @@ export default function SocialMediaTitleGenerator() {
                 onClick={() => toggleLocation(location)}
               />
             ))}
-          </motion.div>
+          </div>
         </div>
 
         <div>
           <Label>Crop</Label>
-          <motion.div
-            className="flex flex-wrap gap-2 mt-2"
-            layout
-            transition={transitionProps}
-          >
+          <div className="tc-chips">
             {CROPS.map((cropName) => (
               <SelectablePill
                 key={cropName}
@@ -106,7 +91,7 @@ export default function SocialMediaTitleGenerator() {
                 onClick={() => toggleCrop(cropName)}
               />
             ))}
-          </motion.div>
+          </div>
         </div>
 
         <div>
@@ -123,7 +108,7 @@ export default function SocialMediaTitleGenerator() {
         </Button>
         {generatedContent && (
           <Tabs defaultValue="youtube" className="w-full mt-4">
-            <TabsList className="grid w-full grid-cols-3">
+            <TabsList>
               <TabsTrigger value="youtube">YouTube</TabsTrigger>
               <TabsTrigger value="facebook">Facebook</TabsTrigger>
               <TabsTrigger value="instagram">Instagram</TabsTrigger>
@@ -185,50 +170,10 @@ function SelectablePill({
   onClick: () => void;
 }) {
   return (
-    <motion.button
-      onClick={onClick}
-      layout
-      initial={false}
-      animate={{
-        backgroundColor: isSelected
-          ? "var(--primary)"
-          : "var(--background)",
-        color: isSelected ? "var(--primary-foreground)" : "var(--foreground)",
-      }}
-      whileHover={{
-        backgroundColor: isSelected
-          ? "color-mix(in srgb, var(--primary) 80%, transparent)"
-          : "var(--accent)",
-      }}
-      whileTap={{
-        backgroundColor: isSelected
-          ? "color-mix(in srgb, var(--primary) 65%, transparent)"
-          : "var(--accent)",
-      }}
-      transition={{ ...transitionProps, backgroundColor: { duration: 0.1 } }}
-      className="px-3 py-1 rounded-full text-sm font-medium border"
-    >
-      <motion.div
-        className="relative flex items-center"
-        animate={{ paddingRight: isSelected ? "1.5rem" : "0" }}
-        transition={{ ease: [0.175, 0.885, 0.32, 1.275], duration: 0.3 }}
-      >
-        <span>{label}</span>
-        <AnimatePresence>
-          {isSelected && (
-            <motion.span
-              initial={{ scale: 0, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0, opacity: 0 }}
-              transition={transitionProps}
-              className="absolute right-0"
-            >
-              <Check className="w-4 h-4 ml-1" />
-            </motion.span>
-          )}
-        </AnimatePresence>
-      </motion.div>
-    </motion.button>
+    <button type="button" className="tc-chip" aria-pressed={isSelected} onClick={onClick}>
+      {isSelected && <Check aria-hidden="true" />}
+      {label}
+    </button>
   );
 }
 
@@ -253,11 +198,13 @@ function ContentDisplay({
       >
         <span>{label}</span>
         {showCharCount && (
-          <span
-            className={`text-sm ${charCount < 100 ? "text-green-500" : "text-red-500"}`}
-          >
-            {charCount} characters
-          </span>
+          charCount <= 100 ? (
+            <span className="tc-num" style={{ color: "var(--faint)", fontSize: "var(--fs-small)" }}>
+              {charCount} / 100 characters
+            </span>
+          ) : (
+            <span className="tc-pill" data-tone="negative">Over by {charCount - 100}</span>
+          )
         )}
       </Label>
       <Textarea
@@ -269,8 +216,9 @@ function ContentDisplay({
       <Button
         size="icon"
         variant="ghost"
-        className="absolute right-2 top-8"
+        className="absolute right-1 top-7"
         onClick={onCopy}
+        aria-label={`Copy the ${label.toLowerCase()}`}
       >
         <Copy className="h-4 w-4" />
       </Button>

@@ -1,0 +1,46 @@
+{
+  "originalRequest": "my website ui and layout is really outdated. what can we do about it?",
+  "subject": "TMX Content Generator: an internal Next.js 16 tool suite that produces branded auction posters, social media captions, commodity price tables and region code lookups for TMX (Tanzania Mercantile Exchange) commodity auctions",
+  "pageType": "dashboard",
+  "scope": "Visual and layout redesign of the existing app shell (sidebar, header, breadcrumbs, theme toggle) and the home/tools hub page (src/app/page.tsx), with shared patterns (page headers, panels, forms, tables, preview areas) defined so the tool pages (social-media-poster, social-media-generator, commodity-price, region-code, dashboard, receipts) can adopt them. Existing features, routes, data and generation logic stay unchanged.",
+  "primaryGoal": "Make the toolset feel current, well organized and fast to use, so staff can find the right tool right away and produce posters, captions and price tables with less friction.",
+  "audience": "TMX communications and operations staff who make daily auction social content and price tables, often under time pressure, on desktop and sometimes on mobile.",
+  "offer": "One place for every TMX auction content task: branded posters, ready-to-paste YouTube, Facebook and Instagram captions, commodity price tables and region code lookup, all on-brand and exportable.",
+  "primaryAction": "Open a tool (mainly Social Media Poster or Content Generator) from the hub and produce or download content",
+  "creativeControl": "Delegated: the user wants recommendations and a modernized direction. Refresh the layout, hierarchy, typography and surfaces freely while keeping the TMX logo, the existing token-based theming approach and all functionality.",
+  "requiredContent": [
+    "App shell: a refreshed collapsible sidebar with the TMX logo, grouped navigation (Create: Poster, Content Generator; Data: Commodity Prices, Region Codes, Receipts; Overview: Dashboard), active state and a compact mobile drawer",
+    "Top bar: breadcrumb, current tool title, light/dark theme toggle and a quick tool switcher or command search",
+    "Home hub header: 'TMX Content Generator' title, one-line purpose ('Posters, captions and price tables for TMX auctions'), app version badge and latest commit short SHA link",
+    "Quick launch tool grid: cards for Social Media Poster, Content Generator, Commodity Prices, Region Codes and Dashboard, each with an icon, short description and a clear open affordance, with the two content-creation tools given more visual weight",
+    "What's new feed: the five latest GitHub commits with message, author, date and a link to the full commit history, plus an empty/error state when GitHub is unreachable",
+    "Shared tool page layout: page header with title, description and primary actions (language selection, download/export), a properties/controls panel beside a large live preview canvas for the poster and caption tools, collapsing to stacked panels on mobile",
+    "Shared data views: clean, searchable and sortable tables for commodity prices and region codes, with sticky headers and copy/export actions",
+    "Feedback states: toasts for copy and download success, loading skeletons for generation and previews, and inline validation in forms"
+  ],
+  "constraints": [
+    "Keep the existing Next.js 16 App Router routes, Tailwind v4, shadcn/Radix components, lucide icons and framer-motion; no change to generation logic, data or tests",
+    "Preserve light and dark themes through the existing HSL CSS variable tokens in src/app/globals.css",
+    "Poster and caption output artwork (branded posters) must not be restyled; only the surrounding UI changes",
+    "Must work well on desktop and mobile widths",
+    "Include useful motion: sidebar and drawer transitions, tab/filter/sort transitions, card hover states and preview updates, honoring prefers-reduced-motion"
+  ],
+  "brandInputs": [
+    "Logos: TMX logo files at public/images/tmx-logo.png, tmxlogo.png and tmx.svg; partner logos (CBT, COPRA, TCB, TCDC, WRRB, government) in public/images (source: project assets)",
+    "Current theme: a minimalist editorial look with warm monochrome colors, bone-white background #F7F6F3, off-black ink #171716 for the primary CTA, muted gray #787774, 1px borders #EAEAEA, an 8px radius, a warm charcoal sidebar rail and pale pastel chart accents (blue #1F6C9F, green #346538, ochre #956400, red #9F2F2D), plus a dark mode (source: src/app/globals.css)",
+    "Typography: no custom font is set; it uses the default Tailwind/system sans (source: src/app/layout.tsx and globals.css)",
+    "Components: the shadcn/ui sidebar, cards, badges, tabs, select, slider and toast (source: components.json and src/components/ui)"
+  ],
+  "assumptions": [
+    "'My website' means this repository's app, an internal tool suite rather than a public marketing site, so pageType is dashboard and no marketing sections or eight-section minimum apply",
+    "The redesign centers on the shared shell and the home hub, with reusable patterns for the tool pages, because the request is about overall UI and layout rather than one specific page",
+    "The current warm monochrome tokens may evolve (for example, a TMX brand accent drawn from the logo, or a deliberate type pairing), but the final palette is left to the reference-selection and brand phases",
+    "No usage metrics, user feedback or performance claims are added to the UI",
+    "Motion is included as functional transitions since there was no request to avoid animation"
+  ],
+  "unresolved": [
+    "The exact TMX brand accent color has not been verified from the logo files and should be sampled during the brand phase",
+    "Whether the Dashboard and Receipts pages need deeper restructuring beyond the shared patterns"
+  ],
+  "explicitAnswers": []
+}

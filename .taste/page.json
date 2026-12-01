@@ -1,0 +1,813 @@
+{
+  "version": 1,
+  "page": {
+    "title": "TMX Content Generator",
+    "route": "/",
+    "description": "The tools hub for the TMX comms desk. It shows the current auction poster as a proof, opens the caption writer in one click, lists the price, region code and receipt tools, and shows what changed in the toolset this week. Every tool view uses one shared shell, object bar, properties panel and preview well."
+  },
+  "architecture": {
+    "contract": "This screen answers: which tool do I open for today's auction, and is the poster ready to go? Face: TMX green (#3fae52) as the one data hue on true black. Signature: the poster proof, the real 1080x1080 poster on a #2a2a2a well with its key-value rail.",
+    "mode": "operate_monitor",
+    "novelty": "medium",
+    "grid": "At 1440px, the sidebar is 220px including its 1px right rule. The canvas is 1440 - 220 - 29 - 29 = 1162px, and one 14px gap is used everywhere. Three columns: 3 x 378 + 2 x 14 = 1162. A two-column span is 2 x 378 + 14 = 770, and 770 + 14 + 378 = 1162. Four columns: 4 x 280 + 3 x 14 = 1162. Tool views use a 232px properties panel + 14 + a 916px preview well = 1162. Tables: the region table is 770 and the code builder 378, so 770 + 14 + 378 = 1162. The title, card titles and first row text all start on the x = 220 + 29 + 22 card-padding line inside cards, and the page title sits on x = 249.",
+    "signatureRule": "Elevation by lightness alone: a #000 ground, #111 cards and #2a2a2a nested wells, with no card borders or shadows. Active nav is shown only by its label moving from #bbb to #fff. The single primary per view is a white 36px pill with black text. TMX green appears only on data: the poster proof's active-field edge, the price volume bars and positive pills.",
+    "rhythm": "Medium density: 80px rows in the commit feed and tool lists, 48px rows in the price and region tables, 32px key-value rows in the proof rail, 22px card padding, a 14px gap, 36px controls, a 34px nav pitch. Type: 20/600 title, 16/600 card titles, 24/500 figures, 14/400 body and 12/400 meta, with tabular figures on every number."
+  },
+  "navigation": [
+    {
+      "label": "Home",
+      "target": "/"
+    },
+    {
+      "label": "Social media poster",
+      "target": "/social-media-poster"
+    },
+    {
+      "label": "Content generator",
+      "target": "/social-media-generator"
+    },
+    {
+      "label": "Commodity prices",
+      "target": "/commodity-price"
+    },
+    {
+      "label": "Region codes",
+      "target": "/region-code"
+    },
+    {
+      "label": "Receipts",
+      "target": "/receipts"
+    },
+    {
+      "label": "Dashboard",
+      "target": "/dashboard"
+    }
+  ],
+  "navigationDesign": {
+    "layoutCase": "app-shell",
+    "layout": "Ruled T-frame on one #000 ground. The 220px sidebar has the green maize-cob mark and 'TMX Content Generator' (14/600) at the top on a 64px row level with the top bar, then Home, then sentence-case groups at 12px #949494: 'Create' (Social media poster, Content generator), 'Data' (Commodity prices, Region codes, Receipts) and 'Overview' (Dashboard). Items sit on a 34px pitch with 16px outline lucide icons (Image, Type, Table2, MapPin, ReceiptText, LayoutDashboard) 10px from 14px labels. The sidebar foot holds a 'Collapse' control. The 64px top bar has a 1px #1a1a1a bottom rule. On the left are the breadcrumb ('Tools / Social media poster', where the last item is the h1 on tool views) and the sidebar toggle. At x 480-1028 is a 548x36 'Find a tool' search with a ⌘K hint. At the right end, behind a full-height 1px divider, are the theme toggle (sun/moon icon button) and a compact build switcher showing 'v0.1.0 · 0cc4c2b' that links to the commit.",
+    "behavior": [
+      "The active route's label is #fff and all others are #bbb, with no pill, bar or colour",
+      "Sidebar collapse toggles a 56px icon rail with tooltips and accessible names, persisted in localStorage. It uses the 180ms ease-out width transition and is immediate under reduced motion.",
+      "⌘K or Ctrl+K, or clicking the search, opens the tool switcher dialog. It filters the six tools and recent poster crops as you type, arrow keys move the selection, Enter navigates, and Escape closes it and returns focus to the trigger.",
+      "The theme toggle switches dark and light using the HSL variables in globals.css, and the choice is persisted by next-themes",
+      "Nav items are real routes and never anchors into the current page"
+    ],
+    "transformation": {
+      "compact": "Under 640px the top bar is 52px with the maize mark, the current view's name at 16/600 and a menu button. The menu opens a full-screen sheet with the nav groups, search, theme toggle and build. The search becomes an icon that opens the same dialog full screen. Margins are 16px.",
+      "medium": "From 641-1100px the sidebar folds to the 52px top bar plus the full-screen sheet. The search stays visible at up to 360px, and the build switcher shows only the SHA.",
+      "expanded": "From 1101px up, the full 220px labelled sidebar and the 64px top bar with the centred 548px search are shown, and the sidebar can collapse to a 56px rail."
+    }
+  },
+  "sections": [
+    {
+      "id": "shell",
+      "layoutFamily": "dashboard",
+      "layoutCases": [
+        "ruled-t-frame"
+      ],
+      "purpose": "It names the product, carries the nav to every tool and keeps search, theme and build in reach on every view.",
+      "userQuestion": "Where am I, and how do I get to another tool fast?",
+      "stage": "orient",
+      "dependencies": [],
+      "evidence": [
+        "The existing routes in src/app",
+        "package.json version 0.1.0",
+        "The latest commit SHA from the GitHub API, already fetched in src/app/page.tsx"
+      ],
+      "copy": {
+        "heading": "TMX Content Generator",
+        "body": [
+          "Nav groups: Create (Social media poster, Content generator), Data (Commodity prices, Region codes, Receipts), Overview (Dashboard).",
+          "Build: v0.1.0 · 0cc4c2b."
+        ],
+        "callsToAction": [
+          {
+            "label": "Find a tool",
+            "target": "dialog:tool-switcher"
+          },
+          {
+            "label": "Switch theme",
+            "target": "action:theme-toggle"
+          },
+          {
+            "label": "Collapse",
+            "target": "action:sidebar-collapse"
+          }
+        ]
+      },
+      "layout": "220px sidebar plus a 64px top bar on one ground, divided by 1px #1a1a1a rules. The search is centred at 548x36 and the switcher sits at the right end behind a full-height divider. States: the build switcher shows 'v0.1.0' alone when GitHub is unreachable, with no dash at full size. The search dialog shows 'No tool called “x”' with the six tools listed below it. Nav items have hover (label to #fff at 80%), focus (2px white ring) and active (#fff label) states.",
+      "motion": {
+        "purpose": "feedback",
+        "trigger": "state_change",
+        "behavior": "Label colour shifts on hover and route. The sidebar width changes on collapse. The ⌘K dialog fades with an 8px rise and the scrim fades. The mobile sheet slides from the left.",
+        "durationMs": 180,
+        "easing": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+        "reducedMotion": "Colour and panel changes are applied at once with no translation or fade."
+      },
+      "componentNeeds": [],
+      "assetNeeds": [
+        "maize-mark-svg"
+      ],
+      "transformation": {
+        "compact": "52px top bar with the mark, view name and menu button, plus a full-screen menu sheet.",
+        "medium": "52px top bar and sheet; the search is kept at 360px.",
+        "expanded": "220px labelled sidebar (collapsible to a 56px rail) and a 64px top bar."
+      }
+    },
+    {
+      "id": "hub-title",
+      "layoutFamily": "dashboard",
+      "layoutCases": [
+        "app-screen"
+      ],
+      "purpose": "It names the hub and puts the week's finding beside the most frequent job.",
+      "userQuestion": "What changed, and what should I do first?",
+      "stage": "orient",
+      "dependencies": [
+        "shell"
+      ],
+      "evidence": [
+        "Latest commit 0cc4c2b on 16 Nov 2026: 'Add YouTube title length handling and update social content tests'"
+      ],
+      "copy": {
+        "heading": "TMX Content Generator",
+        "body": [
+          "Posters, captions and price tables for TMX auctions.",
+          "Finding line, built from the latest commit: 'YouTube titles now trimmed to fit · 16 Nov'."
+        ],
+        "callsToAction": [
+          {
+            "label": "New poster",
+            "target": "/social-media-poster"
+          },
+          {
+            "label": "Write captions",
+            "target": "/social-media-generator"
+          }
+        ]
+      },
+      "layout": "A title row on the ground, 29px below the top bar. The h1 is 20/600 with a 14px #b4b4b4 purpose line under it, then the finding line in 14px ink with the date in #949494. On the right, level with the h1, are a secondary 'Write captions' pill and the primary white 'New poster' pill (36px). There are 24px to the first card. States: if GitHub fails, the finding line reads 'Couldn't load recent changes' in #949494 and the actions still work.",
+      "motion": {
+        "purpose": "feedback",
+        "trigger": "press",
+        "behavior": "Buttons step their fill on hover and press.",
+        "durationMs": 120,
+        "easing": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+        "reducedMotion": "Fill changes are applied at once."
+      },
+      "componentNeeds": [],
+      "assetNeeds": [],
+      "transformation": {
+        "compact": "The title is 20px. The purpose and finding lines wrap. 'New poster' stays as a full-width primary and 'Write captions' moves beside it as a secondary at half width.",
+        "medium": "The title row is kept, with actions to the right.",
+        "expanded": "The title on the left and the two pills on the right, on one line."
+      }
+    },
+    {
+      "id": "hub-poster",
+      "layoutFamily": "dashboard",
+      "layoutCases": [
+        "app-screen"
+      ],
+      "purpose": "The lead block and the signature: the current poster draft as a proof, with its fields and the one action to open it.",
+      "userQuestion": "Is the auction poster ready, and what is on it?",
+      "stage": "act",
+      "dependencies": [
+        "hub-title"
+      ],
+      "evidence": [
+        "POSTER_WIDTH and POSTER_HEIGHT are 1080 in src/lib/types",
+        "The PosterCanvas component renders the proof",
+        "Crop and location constants come from src/lib/constants"
+      ],
+      "copy": {
+        "heading": "Social media poster",
+        "body": [
+          "Sample data: Korosho (Cashew) auction, Mtwara and Lindi, Fri 21 Nov 2026 at 10:30, Swahili.",
+          "Rail: Crop Korosho · Locations Mtwara, Lindi · Date 21 Nov 2026 · Time 10:30 · Language Kiswahili · Size 1080 × 1080 px.",
+          "Status pill: 'Ready to download' when crop, location and date are set, otherwise 'Needs date' or 'Needs crop'."
+        ],
+        "callsToAction": [
+          {
+            "label": "Open poster",
+            "target": "/social-media-poster"
+          },
+          {
+            "label": "Download PNG",
+            "target": "action:download-poster-sw"
+          }
+        ]
+      },
+      "layout": "A #111 card spanning 2 columns (770px) at about 340px tall. The 16/600 heading and status pill are top-left, with 'Open poster' as a secondary pill at the top right. Inside, a 296x296 #2a2a2a well holds the poster scaled from 1080 with no frame. To its right is the key-value rail of six rows on a 32px pitch, with labels #b4b4b4 left and tabular values in ink right. The 3px green edge sits on the first missing or most recent field, and 'Download PNG' sits as a text action at the rail's foot. The draft comes from the poster tool's saved settings in localStorage, falling back to the sample draft. States: loading shows the frame with a flat #2a2a2a square and grey bars at row size. Empty means there is no draft and no sample; the well is a 1px dashed box reading 'No poster started' with 'New poster'. A render error reads 'Couldn't render the proof.' with Retry inside the well.",
+      "motion": {
+        "purpose": "state_change",
+        "trigger": "hover",
+        "behavior": "The card fill steps from #111 to #161616 on hover, and the proof cross-fades if the stored draft changes.",
+        "durationMs": 180,
+        "easing": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+        "reducedMotion": "The fill and the proof swap at once."
+      },
+      "componentNeeds": [],
+      "assetNeeds": [
+        "crop-cashew1",
+        "tmx-logo-png",
+        "partner-logos"
+      ],
+      "transformation": {
+        "compact": "Full width. The proof well is full width and square, with the key-value rail below at a 40px pitch and 'Open poster' as a full-width secondary.",
+        "medium": "Full width. The proof is 240px with the rail beside it.",
+        "expanded": "770px wide beside the captions card, both cards about 340px tall with bottom edges level."
+      }
+    },
+    {
+      "id": "hub-captions",
+      "layoutFamily": "dashboard",
+      "layoutCases": [
+        "app-screen"
+      ],
+      "purpose": "The second content tool, with the caption preview for the same auction and one-click access.",
+      "userQuestion": "Are the captions for this auction written?",
+      "stage": "act",
+      "dependencies": [
+        "hub-poster"
+      ],
+      "evidence": [
+        "The generators in src/lib/generators/social-content.ts and title-generator.ts",
+        "SocialContentTabs"
+      ],
+      "copy": {
+        "heading": "Content generator",
+        "body": [
+          "Sample data: YouTube title for the Korosho auction in Mtwara and Lindi, 21 Nov 2026, with a character count against the YouTube title limit.",
+          "Platform tabs: YouTube, Facebook, Instagram."
+        ],
+        "callsToAction": [
+          {
+            "label": "Write captions",
+            "target": "/social-media-generator"
+          },
+          {
+            "label": "Copy title",
+            "target": "action:copy-youtube-title"
+          }
+        ]
+      },
+      "layout": "A #111 card, 378px wide and level with the poster card. It has the heading, a segmented track for YouTube, Facebook and Instagram (grey active pill), and a #2a2a2a well with the first 4 lines of the generated caption in 14px and the count in 12px #949494 tabular ('78 / 100'). 'Copy title' (secondary) and 'Write captions' (text link) sit pinned at the foot. States: tab switch cross-fades the well. Empty reads 'Pick a crop and a location to write captions.' Copy success swaps the label to 'Copied' for 1.5s and raises a toast.",
+      "motion": {
+        "purpose": "state_change",
+        "trigger": "state_change",
+        "behavior": "The segmented indicator slides between platforms and the caption well cross-fades.",
+        "durationMs": 180,
+        "easing": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+        "reducedMotion": "The selection and text swap at once."
+      },
+      "componentNeeds": [],
+      "assetNeeds": [],
+      "transformation": {
+        "compact": "Full width under the poster card. The tabs scroll sideways inside their own row if needed.",
+        "medium": "Full width under the poster card.",
+        "expanded": "378px beside the poster card in row 1."
+      }
+    },
+    {
+      "id": "hub-whats-new",
+      "layoutFamily": "dashboard",
+      "layoutCases": [
+        "app-screen"
+      ],
+      "purpose": "It shows the five latest changes to the toolset so staff know what behaves differently.",
+      "userQuestion": "What changed in the tools recently?",
+      "stage": "continue",
+      "dependencies": [
+        "hub-title"
+      ],
+      "evidence": [
+        "The GitHub commits API for PikachuUsedSurf/tmx-socials-generator, revalidated every 5 minutes"
+      ],
+      "copy": {
+        "heading": "What's new",
+        "body": [
+          "Live from GitHub: 0cc4c2b 'Add YouTube title length handling and update social content tests' by PikachuUsedSurf on 16 Nov 2026, 62e620e 'Move OFFICE DRIVER placeholder names to a JSON file, male names only' on 7 Sep 2026, and three earlier changes."
+        ],
+        "callsToAction": [
+          {
+            "label": "Commit history",
+            "target": "https://github.com/PikachuUsedSurf/tmx-socials-generator/commits"
+          }
+        ]
+      },
+      "layout": "A #111 card spanning 2 columns (770px). The 16/600 heading has 'Commit history' as a right-aligned text link with an external icon. Five rows on an 80px pitch, split by #161616 rules: a 32px author initial disc on a pale tint of that author's hue (a different hue per author, at least 60° apart), the first line of the message at 14px ink truncated to one line with a tooltip, then 12px #949494 meta ('PikachuUsedSurf · 16 Nov 2026, 14:20 · 0cc4c2b' with the SHA in tabular figures). Each row links to its commit. States: loading shows 5 rows at 80px with grey bars. Error reads 'Couldn't reach GitHub. Showing nothing until it answers.' with a Retry text button and keeps the frame. Empty reads 'No changes yet.' Row hover steps to #161616 and focus shows the white ring.",
+      "motion": {
+        "purpose": "feedback",
+        "trigger": "hover",
+        "behavior": "The row fill steps on hover.",
+        "durationMs": 120,
+        "easing": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+        "reducedMotion": "The fill changes at once."
+      },
+      "componentNeeds": [],
+      "assetNeeds": [],
+      "transformation": {
+        "compact": "Full width, with rows on a 72px pitch and meta wrapping to line 2.",
+        "medium": "Full width, under the tools list.",
+        "expanded": "770px in row 2, its bottom edge level with the data tools card."
+      }
+    },
+    {
+      "id": "hub-data-tools",
+      "layoutFamily": "dashboard",
+      "layoutCases": [
+        "app-screen"
+      ],
+      "purpose": "It opens the data and overview tools, each with what it makes.",
+      "userQuestion": "Where do I build price tables, look up codes or print a receipt?",
+      "stage": "continue",
+      "dependencies": [
+        "hub-title"
+      ],
+      "evidence": [
+        "The existing routes /commodity-price, /region-code, /receipts and /dashboard"
+      ],
+      "copy": {
+        "heading": "Data tools",
+        "body": [
+          "Commodity prices: high and low TZS/kg and weight per auction lot, exported as a PNG table.",
+          "Region codes: codes for 28 regions, from ARUS to ZANZ.",
+          "Receipts: A4 auction receipts with an invoice number, ready to print or download.",
+          "Dashboard: every tool and when it last changed."
+        ],
+        "callsToAction": [
+          {
+            "label": "Find any tool",
+            "target": "dialog:tool-switcher"
+          }
+        ]
+      },
+      "layout": "A #111 card of 378px. Four rows on an 80px pitch, each with a 16px grey outline icon (no tinted square), the tool name at 14/500, a 12px #b4b4b4 one-line description and a chevron that brightens on hover. A pinned foot row reads 'Find any tool ⌘K', which balances with the What's new card's five rows. States: row hover, focus and pressed. There is no data to load.",
+      "motion": {
+        "purpose": "feedback",
+        "trigger": "hover",
+        "behavior": "The row fill steps and the chevron moves 2px to the right.",
+        "durationMs": 120,
+        "easing": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+        "reducedMotion": "No translation; only the fill changes."
+      },
+      "componentNeeds": [],
+      "assetNeeds": [],
+      "transformation": {
+        "compact": "A full-width list placed directly under the captions card, before What's new.",
+        "medium": "Full width, before What's new.",
+        "expanded": "378px beside What's new in row 2."
+      }
+    },
+    {
+      "id": "poster-workspace",
+      "layoutFamily": "dashboard",
+      "layoutCases": [
+        "builder-canvas"
+      ],
+      "purpose": "The poster tool's object bar: the draft's name, readiness and its export actions.",
+      "userQuestion": "Is this poster ready, and in which language do I export it?",
+      "stage": "act",
+      "dependencies": [
+        "shell"
+      ],
+      "evidence": [
+        "The language state 'sw' | 'en' and the downloads per language in social-media-poster/page.tsx",
+        "The posterFilename pattern poster_korosho_sw.png"
+      ],
+      "copy": {
+        "heading": "Social media poster",
+        "body": [
+          "Sample data: Korosho, Mtwara and Lindi, 21 Nov 2026 at 10:30. Status 'Ready to download'.",
+          "The file is saved as poster_korosho_sw.png."
+        ],
+        "callsToAction": [
+          {
+            "label": "Back to tools",
+            "target": "/"
+          },
+          {
+            "label": "Language: Kiswahili or English",
+            "target": "action:set-language"
+          },
+          {
+            "label": "Reset layout",
+            "target": "action:reset-poster"
+          },
+          {
+            "label": "Download PNG",
+            "target": "action:download-poster"
+          }
+        ]
+      },
+      "layout": "A 44px object bar on the ground with no rule: back arrow, 'Social media poster' at 16/600 with a status pill, and on the right a Kiswahili/English segmented control, a 1px divider, 'Reset layout' (secondary) and 'Download PNG' (white primary, 36px). States: downloading turns the primary into a disabled pill reading 'Saving…' with a 16px spinner; success raises the toast 'poster_korosho_sw.png downloaded'; failure raises the toast 'Couldn't save the poster. Try again.' in the negative pill pair. A missing date disables Download, with the tooltip 'Add the auction date first'.",
+      "motion": {
+        "purpose": "state_change",
+        "trigger": "state_change",
+        "behavior": "The language indicator slides and the status pill swaps.",
+        "durationMs": 180,
+        "easing": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+        "reducedMotion": "These change at once."
+      },
+      "componentNeeds": [],
+      "assetNeeds": [],
+      "transformation": {
+        "compact": "52px bar with back, name and Download. Language moves into the properties sheet.",
+        "medium": "The bar is kept and 'Reset layout' moves into a kebab.",
+        "expanded": "The full bar across 1162px."
+      }
+    },
+    {
+      "id": "poster-properties",
+      "layoutFamily": "dashboard",
+      "layoutCases": [
+        "builder-canvas"
+      ],
+      "purpose": "The properties palette: every poster field the existing tool edits, grouped.",
+      "userQuestion": "What goes on this poster?",
+      "stage": "evaluate",
+      "dependencies": [
+        "poster-workspace"
+      ],
+      "evidence": [
+        "CropImageSelector, LocationSelector, DateCircleEditor, LogoManager, PositionSlider and EditableContentGenerator"
+      ],
+      "copy": {
+        "heading": "Properties",
+        "body": [
+          "Sample data groups: Auction (Crop Korosho, Locations Mtwara and Lindi, Date 21 Nov 2026, Time 10:30), Image (cashew1.jpg of 3 crop photos, or Upload), Text (Top centre text, Heading, Paragraph), Logos (TMX, CBT, TANECU partner logos on or off), Position (sliders per text zone)."
+        ],
+        "callsToAction": [
+          {
+            "label": "Upload image",
+            "target": "action:upload-crop-image"
+          }
+        ]
+      },
+      "layout": "A 232px #111 panel with 16px padding, 14px group labels and items on a 40px pitch. Crop photos are 40px thumbnails at a 10px radius, and the selected one has a 2px white ring. Inputs are 36px on #2a2a2a with a 1px #444 outline. The field linked to the zone selected on the canvas shows the 3px green left edge. The panel scrolls in its own frame. Validation is inline: a missing date shows 'Add the auction date' in 12px #e5566f under the field. States: focus shows the white ring, disabled is 40%, and a selected thumbnail shows the ring.",
+      "motion": {
+        "purpose": "feedback",
+        "trigger": "state_change",
+        "behavior": "The green edge moves to the field of the zone selected on the canvas and groups collapse by height.",
+        "durationMs": 180,
+        "easing": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+        "reducedMotion": "The edge and the groups change at once."
+      },
+      "componentNeeds": [],
+      "assetNeeds": [
+        "crop-thumbnails",
+        "partner-logos"
+      ],
+      "transformation": {
+        "compact": "A bottom sheet opened by 'Edit poster'. The proof stays on top.",
+        "medium": "Stacked above the proof at full width, with groups as collapsibles.",
+        "expanded": "232px beside the 916px proof well."
+      }
+    },
+    {
+      "id": "poster-proof",
+      "layoutFamily": "dashboard",
+      "layoutCases": [
+        "builder-canvas"
+      ],
+      "purpose": "The signature element at full size: the live poster with click-to-edit zones.",
+      "userQuestion": "Does the poster look right before I post it?",
+      "stage": "prove",
+      "dependencies": [
+        "poster-properties"
+      ],
+      "evidence": [
+        "PosterCanvas at 1080 x 1080 with previewScale"
+      ],
+      "copy": {
+        "heading": "Poster proof",
+        "body": [
+          "Sample data: the 1080 × 1080 px Korosho poster for Mtwara and Lindi, 21 Nov 2026, in Kiswahili, scaled to fit."
+        ],
+        "callsToAction": [
+          {
+            "label": "Fit",
+            "target": "action:zoom-fit"
+          },
+          {
+            "label": "100%",
+            "target": "action:zoom-100"
+          }
+        ]
+      },
+      "layout": "A 916px #2a2a2a well at a 16px radius, filling the viewport height under the object bar. The poster is centred at its true square ratio with no frame or shadow. A zoom control (Fit / 100%) and the size readout '1080 × 1080 px · 62%' are pinned 16px inside the bottom-left corner. Hovering a zone shows a 1px white dashed outline, and clicking selects it and focuses its field. States: rendering keeps the last proof and dims it to 80% until the new one lands. A render error shows 'Couldn't draw the poster.' with Retry inside the well.",
+      "motion": {
+        "purpose": "state_change",
+        "trigger": "state_change",
+        "behavior": "The proof cross-fades on property change and the zone outline fades in on hover.",
+        "durationMs": 160,
+        "easing": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+        "reducedMotion": "The new proof replaces the old one at once."
+      },
+      "componentNeeds": [],
+      "assetNeeds": [
+        "crop-thumbnails",
+        "tmx-logo-png",
+        "partner-logos",
+        "poster-background"
+      ],
+      "transformation": {
+        "compact": "Read-only, full-width square proof at the top of the view. Zones are not editable, and 'Edit poster' opens the properties sheet.",
+        "medium": "A full-width well under the properties panel.",
+        "expanded": "916px beside the properties panel."
+      }
+    },
+    {
+      "id": "captions-workspace",
+      "layoutFamily": "dashboard",
+      "layoutCases": [
+        "builder-canvas"
+      ],
+      "purpose": "The caption tool: auction inputs on the left and ready-to-paste text per platform on the right.",
+      "userQuestion": "What do I paste on YouTube, Facebook and Instagram for this auction?",
+      "stage": "act",
+      "dependencies": [
+        "shell"
+      ],
+      "evidence": [
+        "social-content.ts, title-generator.ts, social-tags.ts and ContentDisplay"
+      ],
+      "copy": {
+        "heading": "Content generator",
+        "body": [
+          "Sample data inputs: Crop Korosho, Locations Mtwara and Lindi, 21 Nov 2026 at 10:30.",
+          "Outputs: a YouTube title with its character count against the YouTube title limit, a description and tags; a Facebook post; an Instagram caption with hashtags."
+        ],
+        "callsToAction": [
+          {
+            "label": "Copy all",
+            "target": "action:copy-platform"
+          },
+          {
+            "label": "Copy title",
+            "target": "action:copy-title"
+          },
+          {
+            "label": "Copy tags",
+            "target": "action:copy-tags"
+          }
+        ]
+      },
+      "layout": "A 44px object bar ('Content generator', with 'Copy all' as the white primary). Below it, a 232px inputs panel (crop with thumbnails, location multi-select, date and time) and a 916px #111 output panel. That panel has an underline tab row (YouTube, Facebook, Instagram) on a 1px rule, then one #2a2a2a well per field (Title, Description, Tags), each with its own Copy text action and a 12px count. A title over the limit shows its count in the negative pill pair with 'Over by 6'. States: empty reads 'Pick a crop and a location to write captions.' Copy shows the 'Copied' swap and a toast. Inline validation sits under the inputs.",
+      "motion": {
+        "purpose": "state_change",
+        "trigger": "state_change",
+        "behavior": "The tab underline slides and the output cross-fades between platforms.",
+        "durationMs": 180,
+        "easing": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+        "reducedMotion": "The underline and text swap at once."
+      },
+      "componentNeeds": [],
+      "assetNeeds": [
+        "crop-thumbnails"
+      ],
+      "transformation": {
+        "compact": "Inputs stacked above the outputs, with the tabs as a sideways-scrolling row and Copy all fixed in the 52px bar.",
+        "medium": "Inputs full width above the outputs.",
+        "expanded": "232 + 14 + 916."
+      }
+    },
+    {
+      "id": "prices-table",
+      "layoutFamily": "dashboard",
+      "layoutCases": [
+        "app-screen"
+      ],
+      "purpose": "It builds the auction price table and exports it as an image.",
+      "userQuestion": "What did each lot fetch, and how much was sold?",
+      "stage": "evaluate",
+      "dependencies": [
+        "shell"
+      ],
+      "evidence": [
+        "CommodityRow fields (commodity, region, union, highPrice, lowPrice, weight) and the TZS/kg and Kgs units in commodity-price/page.tsx"
+      ],
+      "copy": {
+        "heading": "Commodity prices",
+        "body": [
+          "Sample data, 4 lots and 732,060 kg in total:",
+          "Cashew · Mtwara · TANECU: high 3,250, low 2,980 TZS/kg, 412,560 kg.",
+          "Sesame · Lindi: high 3,100, low 2,850 TZS/kg, 186,300 kg.",
+          "Soya · Ruvuma: high 1,420, low 1,310 TZS/kg, 94,800 kg.",
+          "Coffee · Mbeya: high 9,800, low 9,150 TZS/kg, 38,400 kg."
+        ],
+        "callsToAction": [
+          {
+            "label": "Add lot",
+            "target": "action:add-row"
+          },
+          {
+            "label": "Copy table",
+            "target": "action:copy-table"
+          },
+          {
+            "label": "Download PNG",
+            "target": "action:download-price-table"
+          }
+        ]
+      },
+      "layout": "A title row with h1 'Commodity prices', the total line 'Sample data · 4 lots · 732,060 kg', secondary 'Add lot' and 'Copy table', and a white 'Download PNG'. Below, a full-width #111 table card with a search field ('Find a crop or region') and a sticky header in 12px #b4b4b4 (no band). Columns: Code (from the existing generator), Commodity, Region, Union, High TZS/kg, Low TZS/kg, Weight kg and Share of weight. The last is a 120px #2a2a2a track with a TMX-green fill at the lot's share of the total, the only hue on the screen. Numbers are right-aligned and tabular, rows are 48px with #161616 rules, a missing union is a grey '-', and each row is editable inline with a remove action. The weight total in the footer is computed from the rows. Under 'Low' higher than 'High', the cell shows 'Low is above high' in negative ink. States: empty shows the frame with 'No lots yet. Add the first lot.' and Add lot; zero weight prints '0'. Sorting is by any column header with aria-sort.",
+      "motion": {
+        "purpose": "state_change",
+        "trigger": "state_change",
+        "behavior": "Sorted or filtered rows reorder with a position transition and keep their identity, and the sort arrow rotates.",
+        "durationMs": 180,
+        "easing": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+        "reducedMotion": "Rows reorder at once."
+      },
+      "componentNeeds": [],
+      "assetNeeds": [],
+      "transformation": {
+        "compact": "Two-line rows: commodity and region with the high price on line 1, then union, low price and weight in 13px grey on line 2. The share bar sits under it, and each row has an Edit action.",
+        "medium": "The Code column folds into a subline of Commodity. Six columns remain.",
+        "expanded": "Full width at 1162px with all columns."
+      }
+    },
+    {
+      "id": "regions-table",
+      "layoutFamily": "dashboard",
+      "layoutCases": [
+        "app-screen"
+      ],
+      "purpose": "It looks up a region's code and builds a lot code.",
+      "userQuestion": "What is the code for this region, and what is this lot's full code?",
+      "stage": "evaluate",
+      "dependencies": [
+        "shell"
+      ],
+      "evidence": [
+        "REGION_CODES (28 entries) in region-code/page.tsx and generateCommodityCode in commodity-price"
+      ],
+      "copy": {
+        "heading": "Region codes",
+        "body": [
+          "28 regions, from Arusha (ARUS) to Zanzibar (ZANZ). Dar es Salaam is DSM, Dodoma DDM and Mtwara MTWR.",
+          "Code builder: pick a commodity, a region and an optional union to get the lot code."
+        ],
+        "callsToAction": [
+          {
+            "label": "Copy code",
+            "target": "action:copy-region-code"
+          },
+          {
+            "label": "Copy lot code",
+            "target": "action:copy-lot-code"
+          }
+        ]
+      },
+      "layout": "A title row with h1 'Region codes'. Below it, a 770px table card (search 'Find a region', a sticky header, Region and Code columns sortable, the code in tabular ink, a Copy icon button on each 48px row) beside a 378px code builder card with three 36px selects, the result in a #2a2a2a well at 16/500, and 'Copy lot code'. States: a search with no match reads 'No region called “x”.'; the builder shows a grey '-' until a commodity and region are picked; copy shows the 'Copied' swap and a toast.",
+      "motion": {
+        "purpose": "state_change",
+        "trigger": "state_change",
+        "behavior": "Rows filter and sort with stable identity, and the builder result cross-fades.",
+        "durationMs": 180,
+        "easing": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+        "reducedMotion": "These change at once."
+      },
+      "componentNeeds": [],
+      "assetNeeds": [],
+      "transformation": {
+        "compact": "The builder card moves above the list, and the list has region and code on one 48px row with a copy button.",
+        "medium": "The builder sits above the full-width table.",
+        "expanded": "770 + 14 + 378."
+      }
+    },
+    {
+      "id": "receipts-workspace",
+      "layoutFamily": "dashboard",
+      "layoutCases": [
+        "builder-canvas"
+      ],
+      "purpose": "It fills in an auction receipt and previews the printable A4 sheet.",
+      "userQuestion": "Is this receipt filled in correctly before I print it?",
+      "stage": "act",
+      "dependencies": [
+        "shell"
+      ],
+      "evidence": [
+        "RECEIPT_WIDTH 794 and RECEIPT_HEIGHT 1123, generateInvoiceNumber, and the OFFICE DRIVER placeholder names in receipts/page.tsx"
+      ],
+      "copy": {
+        "heading": "Receipts",
+        "body": [
+          "Sample data: invoice number generated in the existing NNNNNNNNNNN-TZNNNN-NNN format, total 1,250,000.00 TZS, A4 at 794 × 1123 px."
+        ],
+        "callsToAction": [
+          {
+            "label": "New invoice number",
+            "target": "action:regenerate-invoice"
+          },
+          {
+            "label": "Print",
+            "target": "action:print-receipt"
+          },
+          {
+            "label": "Download PNG",
+            "target": "action:download-receipt"
+          }
+        ]
+      },
+      "layout": "Builder canvas: a 44px object bar (Receipts, then 'Print' secondary and 'Download PNG' primary), a 232px form panel (amount in TZS, payer, invoice number with a refresh icon, driver) and a 916px #2a2a2a well with the receipt scaled at its true A4 ratio. Validation reads 'Enter an amount above 0' under the field. States: download in progress, success toast, error toast.",
+      "motion": {
+        "purpose": "state_change",
+        "trigger": "state_change",
+        "behavior": "The preview cross-fades on field change.",
+        "durationMs": 160,
+        "easing": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+        "reducedMotion": "The preview swaps at once."
+      },
+      "componentNeeds": [],
+      "assetNeeds": [],
+      "transformation": {
+        "compact": "The form, then the receipt preview at full width, read-only.",
+        "medium": "The form stacked above the preview.",
+        "expanded": "232 + 14 + 916."
+      }
+    },
+    {
+      "id": "dashboard-overview",
+      "layoutFamily": "dashboard",
+      "layoutCases": [
+        "app-screen"
+      ],
+      "purpose": "It replaces the template stub with a real overview: every tool and when it last changed.",
+      "userQuestion": "Which tools exist, and when did each last change?",
+      "stage": "continue",
+      "dependencies": [
+        "shell"
+      ],
+      "evidence": [
+        "The GitHub commits feed and the routes list"
+      ],
+      "copy": {
+        "heading": "Dashboard",
+        "body": [
+          "Six tools in two groups, each with its route and the date of its most recent change from the commit feed (for example, Content generator, 16 Nov 2026)."
+        ],
+        "callsToAction": [
+          {
+            "label": "Open",
+            "target": "route:per-tool"
+          }
+        ]
+      },
+      "layout": "A title row, then one #111 card 770px wide with a table of 6 rows at 48px: Tool, Group, Last change (tabular date, with a grey '-' when unknown) and an Open action. The space beside it holds the same What's new card at 378px, showing its first 5 rows. States: loading bars, a GitHub error inside the card with Retry while the tools list still shows.",
+      "motion": {
+        "purpose": "feedback",
+        "trigger": "hover",
+        "behavior": "Rows step their fill on hover.",
+        "durationMs": 120,
+        "easing": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+        "reducedMotion": "These change at once."
+      },
+      "componentNeeds": [],
+      "assetNeeds": [],
+      "transformation": {
+        "compact": "A list of two-line rows, then What's new.",
+        "medium": "Stacked.",
+        "expanded": "770 + 14 + 378."
+      }
+    }
+  ],
+  "responsive": [
+    "1440x900: the hub shows the title row, the poster proof and captions cards (row 1, about 340px), and the headers plus the first rows of What's new and Data tools (row 2) above the fold",
+    "Tablet 641-1100px: the sidebar folds to the 52px top bar. Hub cards stack to full width in the order poster, captions, data tools, What's new. Tool views stack the properties panel above the preview.",
+    "Phone 390px: 16px margins, 44px touch targets and a 14px body. The poster proof is read-only with an 'Edit poster' bottom sheet. Tables become two-line rows, and the page never scrolls sideways.",
+    "Light theme mirrors every layout with the §9.5 light tokens and the same green (#247b50 where it carries text)"
+  ],
+  "interactions": [
+    "⌘K/Ctrl+K tool switcher: typing filters, arrow keys move, Enter opens, Escape closes and returns focus",
+    "Sidebar collapse to a 56px rail, persisted, with tooltips on icons. The mobile menu sheet traps focus, and Escape closes it.",
+    "Theme toggle switches light and dark immediately, with aria-pressed",
+    "Hub captions card: a platform segmented control (role=tablist, aria-selected) switches the preview, and 'Copy title' copies and shows 'Copied' plus a toast",
+    "Poster: the language segmented control; clicking a canvas zone selects its field (green edge) and focuses it; property edits update the proof; Download is disabled until crop, location and date are set; Reset layout restores the default positions",
+    "Captions: tabs switch platforms; per-field Copy; title count turns to the negative pill when over the limit",
+    "Commodity prices: add, edit and remove lots inline; search filters; column headers sort with aria-sort; totals and share bars recompute from the rows; Copy table; Download PNG",
+    "Region codes: search, sort, per-row copy, code builder selects and copy",
+    "Receipts: field edits update the preview, new invoice number, Print and Download",
+    "States on every row and control: hover (one lightness step), focus (2px white ring at a 2px offset), selected (white ring or grey active pill, never green), disabled (40% opacity, no hover, with a tooltip saying why)",
+    "Toasts sit at the bottom right on desktop and the bottom centre on mobile, auto-dismiss after 4s, and are announced via aria-live=polite",
+    "One motion pair everywhere: 180ms cubic-bezier(0.2, 0.8, 0.2, 1), interruptible. Under prefers-reduced-motion, all changes are immediate."
+  ],
+  "acceptanceCriteria": [
+    "Sample dataset shape: 1 poster draft (Korosho, Mtwara and Lindi, 21 Nov 2026, 10:30, sw, 1080x1080); 4 price lots whose weights sum to 732,060 kg (412,560 + 186,300 + 94,800 + 38,400), with the total computed from the rows and asserted in the data file, share bars from the same rows, and every low at or under its high; 28 region codes taken unchanged from REGION_CODES; 6 tools; 5 commits from the live GitHub feed (not sample)",
+    "Each view that shows sample figures carries one quiet 'Sample data' notice. The live commit feed is not labelled as sample.",
+    "The hub at 1440x900 shows the h1, the finding line, the 'New poster' primary, the poster proof card, the captions card and the headers plus the first rows of What's new and Data tools without scrolling",
+    "Grid arithmetic holds: the canvas is 1162px; 770 + 14 + 378 = 1162; 4 x 280 + 3 x 14 = 1162; 232 + 14 + 916 = 1162; the cards in a row share their bottom edge",
+    "Exactly one h1 per view and one white primary pill per view. Green appears only on data marks, the active-field edge and positive pills, at 3% of pixels or less.",
+    "No card has a border or shadow. Only floating layers cast a shadow.",
+    "Inter is loaded and verified via document.fonts.check at 400, 500 and 600, and tabular-nums changes the digit widths in tables and figures",
+    "Every block has its empty, loading and error states as planned. Errors stay inside the failing block with Retry. Missing values are a grey '-' and real zeros print as '0'.",
+    "Poster and receipt artwork renders unchanged at its true aspect ratio. Generation logic, routes and tests are untouched, and `npm test` still passes.",
+    "Keyboard: every control is reachable, focus is visible, Escape closes the dialog and sheets with focus returned, and tabs and sort expose their aria state",
+    "Light and dark themes both pass 4.5:1 for all text on its surface",
+    "Exercised in the browser: tool switcher, sidebar collapse, theme toggle, platform tabs, poster language and zone selection, price sort, search, add and remove, region search and copy, toasts, rapid repeated input, 390px and 1440px widths, and reduced motion"
+  ]
+}

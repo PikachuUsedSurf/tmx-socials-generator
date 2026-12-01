@@ -1,172 +1,100 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
+/* tasteskill's app kit (tokens, reset, tables, pills, fields) sits in the base layer so Tailwind utilities still win */
+@import './app-kit.css' layer(base);
+/* the app's own shell, cards, controls and states, built on the kit's tokens */
+@import './tmx-app.css' layer(components);
 
 @custom-variant dark (&:is(.dark *));
 
-@theme {
-  --color-background: hsl(var(--background));
-  --color-foreground: hsl(var(--foreground));
-
-  --color-card: hsl(var(--card));
-  --color-card-foreground: hsl(var(--card-foreground));
-
-  --color-popover: hsl(var(--popover));
-  --color-popover-foreground: hsl(var(--popover-foreground));
-
-  --color-primary: hsl(var(--primary));
-  --color-primary-foreground: hsl(var(--primary-foreground));
-
-  --color-secondary: hsl(var(--secondary));
-  --color-secondary-foreground: hsl(var(--secondary-foreground));
-
-  --color-muted: hsl(var(--muted));
-  --color-muted-foreground: hsl(var(--muted-foreground));
-
-  --color-accent: hsl(var(--accent));
-  --color-accent-foreground: hsl(var(--accent-foreground));
-
-  --color-destructive: hsl(var(--destructive));
-  --color-destructive-foreground: hsl(var(--destructive-foreground));
-
-  --color-border: hsl(var(--border));
-  --color-input: hsl(var(--input));
-  --color-ring: hsl(var(--ring));
-
-  --color-chart-1: hsl(var(--chart-1));
-  --color-chart-2: hsl(var(--chart-2));
-  --color-chart-3: hsl(var(--chart-3));
-  --color-chart-4: hsl(var(--chart-4));
-  --color-chart-5: hsl(var(--chart-5));
-
-  --color-sidebar: hsl(var(--sidebar-background));
-  --color-sidebar-foreground: hsl(var(--sidebar-foreground));
-  --color-sidebar-primary: hsl(var(--sidebar-primary));
-  --color-sidebar-primary-foreground: hsl(var(--sidebar-primary-foreground));
-  --color-sidebar-accent: hsl(var(--sidebar-accent));
-  --color-sidebar-accent-foreground: hsl(var(--sidebar-accent-foreground));
-  --color-sidebar-border: hsl(var(--sidebar-border));
-  --color-sidebar-ring: hsl(var(--sidebar-ring));
-
-  --radius-lg: var(--radius);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-sm: calc(var(--radius) - 4px);
+/* Inter, the one interface family, from the local variable font (weights 100-900; the app uses 400, 500, 600) */
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/inter/Inter-Variable.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
 }
 
 /*
-  The default border color has changed to `currentcolor` in Tailwind CSS v4,
-  so we've added these compatibility styles to make sure everything still
-  looks the same as it did with Tailwind CSS v3.
-
-  If we ever want to remove these styles, we need to add an explicit border
-  color utility to any element that depends on these defaults.
+  Theme. Light and dark both live in CSS variables: the kit's tokens in app-kit.css (:root and :root.dark).
+  The kit's names (--border, --muted, --accent, --primary) overlap shadcn's old HSL names and mean different
+  things (the kit's --muted is a text grey, shadcn's a background), so Tailwind's colour names are mapped onto
+  the kit's roles here, once, and every shadcn component follows the sheet.
 */
-@layer base {
-  *,
-  ::after,
-  ::before,
-  ::backdrop,
-  ::file-selector-button {
-    border-color: var(--color-gray-200, currentcolor);
-  }
+@theme inline {
+  --font-sans: "Inter", system-ui, sans-serif;
+
+  --color-background: var(--ground);
+  --color-foreground: var(--text);
+
+  --color-card: var(--surface);
+  --color-card-foreground: var(--text);
+
+  --color-popover: var(--float);
+  --color-popover-foreground: var(--text);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-ink);
+
+  --color-secondary: var(--raised);
+  --color-secondary-foreground: var(--text);
+
+  --color-muted: var(--raised);
+  --color-muted-foreground: var(--muted);
+
+  /* shadcn's "accent" is a hover fill, never the data hue */
+  --color-accent: var(--raised);
+  --color-accent-foreground: var(--text);
+
+  --color-destructive: var(--pill-negative-ink);
+  --color-destructive-foreground: var(--text);
+
+  --color-border: var(--border);
+  --color-input: var(--control);
+  --color-ring: var(--text);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-muted);
+  --color-chart-5: var(--chart-muted);
+
+  --color-sidebar: var(--ground);
+  --color-sidebar-foreground: var(--muted);
+  --color-sidebar-primary: var(--text);
+  --color-sidebar-primary-foreground: var(--ground);
+  --color-sidebar-accent: var(--raised);
+  --color-sidebar-accent-foreground: var(--text);
+  --color-sidebar-border: var(--border);
+  --color-sidebar-ring: var(--text);
+
+  --radius-lg: var(--radius-inner);
+  --radius-md: 10px;
+  --radius-sm: 8px;
 }
 
 @utility text-balance {
   text-wrap: balance;
 }
 
-/*
- * Minimalist editorial theme — warm monochrome with muted pastel spots.
- * Canvas: bone white / deep warm charcoal. Color is scarce: only pale
- * pastels for accents, never saturated fills. Borders are the structure:
- * 1px ultra-light gray, radius crisp, shadows practically non-existent.
- */
-@layer base {
-  :root {
-    --background: 40 20% 97%;            /* #F7F6F3 warm bone */
-    --foreground: 30 6% 9%;              /* #171716 off-black */
-    --card: 0 0% 100%;                   /* #FFFFFF */
-    --card-foreground: 30 6% 9%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 30 6% 9%;
-    --primary: 30 6% 9%;                 /* #111111 ink — solid CTA */
-    --primary-foreground: 0 0% 100%;
-    --secondary: 40 15% 94%;             /* warm paper */
-    --secondary-foreground: 30 6% 14%;
-    --muted: 40 15% 95%;
-    --muted-foreground: 30 5% 47%;       /* #787774 muted gray */
-    --accent: 40 15% 93%;
-    --accent-foreground: 30 6% 12%;
-    --destructive: 357 71% 41%;          /* #9F2F2D */
-    --destructive-foreground: 0 0% 100%;
-    --border: 0 0% 92%;                  /* #EAEAEA */
-    --input: 0 0% 90%;
-    --ring: 30 6% 20%;
-    --chart-1: 30 6% 20%;
-    --chart-2: 204 66% 37%;              /* #1F6C9F pale-blue text */
-    --chart-3: 128 32% 30%;              /* #346538 */
-    --chart-4: 43 89% 29%;               /* #956400 */
-    --chart-5: 357 71% 41%;
-    --radius: 0.5rem;                    /* crisp 8px max */
-    --sidebar-background: 30 6% 10%;     /* warm charcoal rail */
-    --sidebar-foreground: 40 12% 88%;
-    --sidebar-primary: 40 20% 96%;
-    --sidebar-primary-foreground: 30 6% 10%;
-    --sidebar-accent: 30 5% 16%;
-    --sidebar-accent-foreground: 40 12% 90%;
-    --sidebar-border: 30 5% 17%;
-    --sidebar-ring: 40 12% 70%;
-  }
-  .dark {
-    --background: 30 6% 7%;              /* near-black warm */
-    --foreground: 40 15% 90%;
-    --card: 30 5% 10%;
-    --card-foreground: 40 15% 90%;
-    --popover: 30 5% 10%;
-    --popover-foreground: 40 15% 90%;
-    --primary: 40 15% 92%;               /* inverted ink CTA */
-    --primary-foreground: 30 6% 8%;
-    --secondary: 30 5% 15%;
-    --secondary-foreground: 40 12% 86%;
-    --muted: 30 5% 14%;
-    --muted-foreground: 40 8% 62%;
-    --accent: 30 5% 17%;
-    --accent-foreground: 40 12% 88%;
-    --destructive: 357 60% 55%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 30 5% 16%;                 /* rgba(255,255,255,~0.06) */
-    --input: 30 5% 18%;
-    --ring: 40 12% 75%;
-    --chart-1: 40 15% 85%;
-    --chart-2: 204 60% 60%;
-    --chart-3: 128 28% 52%;
-    --chart-4: 43 80% 58%;
-    --chart-5: 357 65% 62%;
-    --sidebar-background: 30 6% 8%;
-    --sidebar-foreground: 40 12% 86%;
-    --sidebar-primary: 40 15% 90%;
-    --sidebar-primary-foreground: 30 6% 8%;
-    --sidebar-accent: 30 5% 14%;
-    --sidebar-accent-foreground: 40 12% 86%;
-    --sidebar-border: 30 5% 15%;
-    --sidebar-ring: 40 12% 65%;
-  }
-}
-
 @layer base {
   * {
-    @apply border-border;
+    border-color: var(--border);
   }
   html {
     -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
+    background: var(--ground);
   }
   body {
-    @apply bg-background text-foreground;
-    font-family: var(--font-sans, "Helvetica Neue", Arial, sans-serif);
-    line-height: 1.6;
+    background: var(--ground);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: var(--fs-body);
+    line-height: 20px;
   }
   h1, h2, h3 {
-    letter-spacing: -0.02em;
-    line-height: 1.15;
+    letter-spacing: 0;
+    line-height: 1.25;
   }
 }

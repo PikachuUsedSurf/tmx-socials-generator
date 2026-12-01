@@ -120,7 +120,7 @@ export const PosterCanvas: React.FC<PosterCanvasProps> = (props) => {
         </div>
       </header>
 
-      <main className="absolute top-0 left-0 w-full h-full z-0">
+      <div className="absolute top-0 left-0 w-full h-full z-0">
         <div
           className={`absolute z-20 rounded-full ${zoneProps("dateCircle").className || ""}`}
           style={{
@@ -176,9 +176,9 @@ export const PosterCanvas: React.FC<PosterCanvasProps> = (props) => {
           }}
           onClick={zoneProps("heading").onClick}
         >
-          <h1 className="text-8xl font-extrabold tracking-wider">
+          <div className="text-8xl font-extrabold tracking-wider">
             {heading.content}
-          </h1>
+          </div>
         </div>
 
         <div
@@ -194,7 +194,7 @@ export const PosterCanvas: React.FC<PosterCanvasProps> = (props) => {
             {renderRichText(paragraph.content)}
           </p>
         </div>
-      </main>
+      </div>
 
       <footer
         className={`absolute bottom-0 left-0 right-0 flex justify-center items-center gap-14 z-10 ${zoneProps("footer").className || ""}`}

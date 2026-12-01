@@ -1,0 +1,160 @@
+/* tasteskill v2.5 app.css (MIT License, Copyright (c) 2026 Leonxlnx): https://github.com/Leonxlnx/taste-skill. Keep this line in every copy. */
+/* tasteskill / app.css
+   A neutral foundation for app screens (dashboards, admin, settings, inboxes), set to the defaults
+   measured in the study of real product screens (references/app-screens.md). Copy it into the project,
+   replace the token values with the ones on the app sheet (draw.mjs --app), and build on top.
+   Delete what you do not use. It has no brand of its own: neutral grounds, one quiet line, one accent. */
+
+/* ---------- tokens: the dealt sheet, true-black flat, with TMX green as the one data hue ---------- */
+/* Light keeps parity with the study's light defaults (§9.5); dark is the sheet and the default theme.
+   next-themes toggles the .dark class on <html>, so the dark block reads :root.dark. */
+:root {
+  --ground: #f9fafb;          /* sidebar, top bar and page share one ground */
+  --surface: #ffffff;         /* cards and panels */
+  --raised: #f2f3f4;          /* nested wells: poster proof, caption well, inputs, hovered rows */
+  --active: #e4e5e7;          /* the selected segment in a segmented control */
+  --float: #ffffff;           /* menus, dialogs, sheets and toasts: the only things that cast a shadow */
+  --border: #e8e8e8;          /* structural 1px rules: sidebar edge, top bar, switcher divider */
+  --rule: #f2f2f2;            /* row rules inside tables and the commit feed */
+  --control: #d1d5db;         /* outlines of secondary buttons, selects and inputs */
+  --text: #111111;
+  --muted: #5f6368;           /* secondary text, labels, table headers */
+  --faint: #6b6b6b;           /* meta: dates, SHAs, placeholders */
+  --accent: #247b50;          /* TMX green deepened for text on white (5.2:1); data only */
+  --primary: #1d1f20;         /* near-black primary, white label */
+  --primary-ink: #ffffff;
+  --positive: #247b50; --negative: #c4242a; --warning: #92400e;
+  --pill-positive-bg: #dcfae5; --pill-positive-ink: #04250e;
+  --pill-negative-bg: #ffedea; --pill-negative-ink: #831c1e;
+  --pill-warning-bg: #fffbeb; --pill-warning-ink: #92400e;
+  --pill-neutral-bg: #eeeeee; --pill-neutral-ink: #3d3d3d;
+  --chart-1: var(--accent); --chart-2: #3d3d3d; --chart-3: #9a9a9a; --chart-muted: #cfd3d6;
+  --chart-mark: var(--text);
+  --chart-span: 0.06;
+  --grid: #e5e5e5;
+  --axis-ink: var(--faint);
+  --ink: var(--text);
+  --shadow-float: 0 12px 28px rgba(0, 0, 0, 0.12);
+  --scrim: rgba(17, 17, 17, 0.4);
+  /* people: a pale tint of each author's own hue, 60 degrees or more apart, never in a legend */
+  --tint-1: #cfe1f6; --tint-2: #f3d3e4; --tint-3: #f2dfc2; --avatar-ink: #111111;
+
+  --font: "Inter", system-ui, sans-serif;
+  --fs-title: 20px; --fs-section: 16px; --fs-kpi: 24px; --fs-body: 14px; --fs-small: 12px;
+
+  --sidebar-width: 220px;     /* brand: 220, inside the sheet's 210-240 band */
+  --topbar: 64px;
+  --gutter: 29px;             /* content gutter from the sidebar rule and the window edge */
+  --pad: 22px;                /* card padding */
+  --gap: 14px;                /* one gap, horizontal and vertical */
+  --card-pad: 22px;
+  --radius-card: 20px;        /* soft: cards 20, wells 16 and 12, controls full pills */
+  --radius-well: 16px;
+  --radius-inner: 12px;
+  --radius-control: 999px;
+  --control-height: 36px;
+  --row-height: 80px;         /* list rows: commit feed, tool list */
+  --table-row: 48px;          /* table rows: prices, regions */
+  --kv-row: 32px;             /* key-value rows in the proof rail */
+  --nav-row: 34px;            /* sidebar pitch */
+  --hit: 44px;                /* every interactive box is at least 44 x 44 */
+
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --t-press: 120ms; --t-hover: 120ms; --t-ui: 180ms;
+}
+:root.dark {
+  --ground: #000000; --surface: #111111; --raised: #2a2a2a; --active: #444444; --float: #1c1c1c;
+  --border: #1a1a1a; --rule: #161616; --control: #444444;
+  --text: #ffffff; --muted: #b4b4b4; --faint: #949494;
+  --accent: #3fae52;          /* TMX green #359a46 lifted to hold 4.5:1 on #2a2a2a */
+  --primary: #ffffff; --primary-ink: #000000;   /* the primary is an inverted white pill */
+  --positive: #3fae52; --negative: #e5484d; --warning: #e5a93b;  /* the green accent is also --positive */
+  --pill-positive-bg: #15291a; --pill-positive-ink: #3fae52;
+  --pill-negative-bg: #2c1a20; --pill-negative-ink: #e5566f;
+  --pill-warning-bg: #2b2414; --pill-warning-ink: #e5a93b;
+  --pill-neutral-bg: #222222; --pill-neutral-ink: #ffffff;
+  --chart-1: #3fae52; --chart-2: #e6e6e6; --chart-3: #6b6b6b;
+  --chart-muted: #4a4a4a; --grid: #2b2b2b;
+  --chart-span: 0.12;
+  --shadow-float: 0 12px 28px rgba(0, 0, 0, 0.5);
+  --scrim: rgba(0, 0, 0, 0.6);
+}
+
+/* ---------- reset ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; background: var(--ground); color: var(--text); font: var(--fs-body)/20px var(--font); -webkit-font-smoothing: antialiased; }
+h1, h2, h3, h4, p, figure, ul, ol, dl, dd { margin: 0; }
+ul[class], ol[class] { padding: 0; list-style: none; }
+img, svg, video, canvas { display: block; max-width: 100%; }
+button, input, select, textarea { font: inherit; color: inherit; }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.num, table, .kpi-value { font-variant-numeric: tabular-nums; }
+
+/* ---------- title block and filters ---------- */
+.title-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+.title-row h1 { font-size: var(--fs-title); line-height: 1.2; font-weight: 600; letter-spacing: -0.01em; }
+.title-row .sub { margin-top: 4px; color: var(--muted); }
+.filters { display: flex; align-items: center; gap: 8px; margin-bottom: var(--gap); flex-wrap: wrap; }
+.filters .spacer { flex: 1; }
+.stamp { color: var(--faint); font-size: var(--fs-small); }
+
+/* a link at a card's foot or header ("Show all 7", "Sell-out history"): ink, a 12px chevron, an underline on hover,
+   and no inline padding, so its text sits on the card's content edge */
+.card-link { display: inline-flex; align-items: center; gap: 2px; padding: 0; border: 0; background: none; color: var(--text); font-weight: 500; cursor: pointer; text-underline-offset: 3px; }
+.card-link::after { content: ""; width: 12px; height: 12px; flex: none; background: currentColor; -webkit-mask: var(--chevron) center / 12px no-repeat; mask: var(--chevron) center / 12px no-repeat; }
+.card-link:hover { text-decoration: underline; }
+:root { --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M4.5 2.5 8 6l-3.5 3.5' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+
+/* list rows: a rule between rows and none above the first. A rule on a rounded box curls up at both ends, so a row
+   that carries a rule has square corners */
+.rows { display: grid; }
+.row { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 10px 0; }
+.row + .row { border-top: 1px solid var(--rule); border-radius: 0; }
+
+/* ---------- tables ---------- */
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th { height: 36px; padding: 0 12px; text-align: left; font-weight: 400; font-size: var(--fs-small); color: var(--muted); border-bottom: 1px solid var(--border); white-space: nowrap; }
+/* cells share one baseline, so a figure never sits 2px below the name beside it; the row height comes from padding */
+td { padding: calc((var(--row-height) - 20px) / 2) 12px; border-bottom: 1px solid var(--rule); vertical-align: baseline; }
+tbody tr:last-child td { border-bottom: 0; }
+/* no hover that changes the fill; a row that drives a detail pane takes the nav pill's fill when selected */
+tbody tr[aria-selected="true"] td { background: var(--active); }
+th.n, td.n { text-align: right; }
+td .sub { display: block; font-size: var(--fs-small); color: var(--muted); }
+.truncate { max-width: 28ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* status pill: a pale tint with dark ink of the same hue, one per row */
+.pill { display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 8px; border-radius: 999px; font-size: var(--fs-small); font-weight: 500; background: var(--pill-neutral-bg); color: var(--pill-neutral-ink); white-space: nowrap; }
+.pill.pos { background: var(--pill-positive-bg); color: var(--pill-positive-ink); }
+.pill.neg { background: var(--pill-negative-bg); color: var(--pill-negative-ink); }
+.pill.warn { background: var(--pill-warning-bg); color: var(--pill-warning-ink); }
+
+/* ---------- controls ---------- */
+.field { display: grid; gap: 8px; }
+.field label { font-weight: 500; }
+.field .hint { color: var(--muted); font-size: var(--fs-small); }
+.input, select.input { height: 38px; padding: 0 12px; border: 1px solid var(--control); border-radius: var(--radius-control); background: var(--surface); }
+.input::placeholder { color: var(--faint); }
+.tabs { display: flex; gap: 24px; border-bottom: 1px solid var(--border); margin-bottom: var(--gap); }
+.tabs a { position: relative; padding: 10px 0; color: var(--muted); transition: color var(--t-hover) ease; }
+.tabs a[aria-selected="true"] { color: var(--text); }
+.tabs a[aria-selected="true"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--text); }
+/* as wide as its options; full width only on a narrow phone */
+.segmented { display: inline-flex; width: max-content; max-width: 100%; padding: 2px; border-radius: 8px; background: var(--raised); }
+.segmented button { height: 28px; padding: 0 10px; border: 0; border-radius: 6px; background: transparent; color: var(--muted); cursor: pointer; }
+.segmented button[aria-pressed="true"] { background: var(--surface); color: var(--text); }
+/* empty and loading states keep the frame; a loading value is a flat grey bar at its real size, with no shimmer */
+.empty { display: grid; place-items: center; min-height: 96px; padding: 16px; border: 1px dashed var(--control); border-radius: var(--radius-control); color: var(--muted); text-align: center; }
+.skeleton { background: var(--raised); border-radius: 4px; }
+
+@media (max-width: 480px) {
+  .segmented { display: flex; width: 100%; }
+  .segmented button { flex: 1; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: 0.01ms !important; animation: none !important; } }
+
+/* an empty message spans the block it stands in, never one squeezed column */
+.rows .empty, .grid > .empty, li > .empty { grid-column: 1 / -1; width: 100%; }

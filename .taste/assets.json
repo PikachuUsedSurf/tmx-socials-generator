@@ -1,0 +1,184 @@
+{
+  "version": 1,
+  "assets": [
+    {
+      "id": "maize-mark-svg",
+      "kind": "icon",
+      "status": "ready",
+      "purpose": "The product mark at the top of the sidebar, the icon rail and the mobile top bar, beside 'TMX Content Generator'. It is a maize-cob symbol taken from the cob in the TMX PLC logo (public/images/tmx.svg).",
+      "requirements": [
+        "Use it inline or as a mask so currentColor takes the accent #3fae52 in dark mode and #247b50 in light mode",
+        "Render it at 20-24px with no container or tinted square",
+        "Never use it in place of the official TMX logo in posters"
+      ],
+      "role": "logo",
+      "sectionIds": [
+        "shell"
+      ],
+      "aspectRatio": "1:1",
+      "composition": "An 8-kernel grid of rounded pills forming a cob, held by two husk strokes and a short stalk, in a 24x24 viewBox. It is centred and legible at 20px.",
+      "source": {
+        "kind": "project",
+        "reference": "public/images/maize-mark.svg",
+        "license": "Owned by the project; a simplified mark derived from the maize cob in TMX PLC's own logo, for internal use"
+      },
+      "destination": "public/images/maize-mark.svg"
+    },
+    {
+      "id": "crop-cashew1",
+      "kind": "image",
+      "status": "existing",
+      "purpose": "The cashew photo on the sample Korosho poster shown in the hub's poster proof.",
+      "requirements": [
+        "Use it unaltered inside the poster render, with no tint or filter",
+        "Show it only within the 1080x1080 poster proof, scaled to 296px"
+      ],
+      "role": "photography",
+      "sectionIds": [
+        "hub-poster"
+      ],
+      "aspectRatio": "1331:900",
+      "composition": "A photo of cashew nuts (JPEG, 1331x900) placed by the existing PosterCanvas crop logic, with the poster text zones over it as the poster tool defines.",
+      "source": {
+        "kind": "project",
+        "reference": "public/images/crop/cashew1.jpg",
+        "license": "Existing project asset already used by the poster tool (CropImageSelector)"
+      },
+      "destination": "public/images/crop/cashew1.jpg"
+    },
+    {
+      "id": "tmx-logo-png",
+      "kind": "image",
+      "status": "existing",
+      "purpose": "The official TMX PLC logo rendered inside the poster artwork, on the hub proof and in the poster tool.",
+      "requirements": [
+        "Protected: never recolour, crop or redraw it",
+        "Keep the path the poster code already uses (/images/logos/tmx-logo.png)",
+        "Do not load public/images/tmxlogo.png in the UI, because it exceeds 248 million pixels"
+      ],
+      "role": "logo",
+      "sectionIds": [
+        "hub-poster",
+        "poster-proof"
+      ],
+      "aspectRatio": "1366:412",
+      "composition": "The horizontal TMX lockup (maize emblem, TMX wordmark, PLC) placed by PosterCanvas at its existing position.",
+      "source": {
+        "kind": "project",
+        "reference": "public/images/logos/tmx-logo.png",
+        "license": "TMX PLC brand asset in the project"
+      },
+      "destination": "public/images/logos/tmx-logo.png"
+    },
+    {
+      "id": "partner-logos",
+      "kind": "image",
+      "status": "existing",
+      "purpose": "Partner logos switched on and off in the poster's Logos group. They appear in the poster proof and as small chips in their natural colours in the properties panel.",
+      "requirements": [
+        "Protected: natural colours, no tint and no crop",
+        "Chips in the properties panel are 32px tall, object-fit contain, on #2a2a2a",
+        "The set lives in public/images/logos: cbt-logo.png (600x600, the recorded destination), copra-logo.png (880x687), tcb-logo.png (552x452), tcdc-logo.png (1949x1949), wrrb-logo.png (480x461) and government-logo.png (1200x1391). Reuse them at the paths LogoManager already references."
+      ],
+      "role": "logo",
+      "sectionIds": [
+        "hub-poster",
+        "poster-properties",
+        "poster-proof"
+      ],
+      "aspectRatio": "1:1",
+      "composition": "Each logo is contained and centred in a square chip. In the poster they keep the existing LogoManager placement.",
+      "source": {
+        "kind": "project",
+        "reference": "public/images/logos/cbt-logo.png",
+        "license": "Partner brand assets already used by the poster tool"
+      },
+      "destination": "public/images/logos/cbt-logo.png"
+    },
+    {
+      "id": "crop-thumbnails",
+      "kind": "image",
+      "status": "existing",
+      "purpose": "Crop photos used as 40px picker thumbnails in the poster properties and the captions inputs, and as the poster's main photo.",
+      "requirements": [
+        "Thumbnails are 40x40, object-fit cover, with a 10px radius. The selected one gets a 2px white ring.",
+        "Never tint or desaturate",
+        "The full set is the existing files in public/images/crop at the paths CropImageSelector references: cashew, chickpeas, cocoa, coffee, cowpeas, greengrams, maize, pigeonpeas, sesame and soya. cashew2.jpg (1280x1280) is the recorded destination.",
+        "greengrams3.png is referenced in code but missing on disk, so Build hides that option or shows the grey empty thumbnail instead of a broken image",
+        "cowpeas-3.jpg is 4608x3456, so Build serves it through next/image or a resized source for the 40px thumbnail"
+      ],
+      "role": "photography",
+      "sectionIds": [
+        "poster-properties",
+        "poster-proof",
+        "captions-workspace"
+      ],
+      "aspectRatio": "1:1",
+      "composition": "Real crop photos, mostly 1080x720 to 1080x1080, centre-cropped to a square for thumbnails with the crop filling the frame.",
+      "source": {
+        "kind": "project",
+        "reference": "public/images/crop/cashew2.jpg",
+        "license": "Existing project assets already used by the poster tool"
+      },
+      "destination": "public/images/crop/cashew2.jpg"
+    },
+    {
+      "id": "poster-background",
+      "kind": "image",
+      "status": "existing",
+      "purpose": "The poster's overlay layer, rendered unchanged inside the poster proof.",
+      "requirements": [
+        "Used only inside the poster artwork, never in the chrome",
+        "Keep the existing path /images/backgrounds/overlay.png (1080x1080 PNG)"
+      ],
+      "role": "product_image",
+      "sectionIds": [
+        "poster-proof"
+      ],
+      "aspectRatio": "1:1",
+      "composition": "A full-bleed 1080x1080 overlay matching POSTER_WIDTH and POSTER_HEIGHT, composited by PosterCanvas.",
+      "source": {
+        "kind": "project",
+        "reference": "public/images/backgrounds/overlay.png",
+        "license": "Existing project asset used by the poster tool"
+      },
+      "destination": "public/images/backgrounds/overlay.png"
+    },
+    {
+      "id": "font-inter-variable",
+      "kind": "font",
+      "status": "ready",
+      "purpose": "Inter is the only interface family. Weights 400, 500 and 600 come from its variable weight axis, and its tabular figures (tnum) are used for every table, figure and count.",
+      "requirements": [
+        "Load it with @font-face (font-family 'Inter', font-weight 100 900, font-display swap) or next/font/local from public/fonts/inter/Inter-Variable.ttf",
+        "After document.fonts.ready, check document.fonts.check('500 14px Inter') and confirm that tabular-nums changes the digit widths",
+        "Keep public/fonts/inter/OFL.txt beside the font",
+        "Verified: TrueType magic bytes 00010000, an fvar table with a wght axis, and the tnum feature present"
+      ],
+      "role": "font",
+      "sectionIds": [
+        "shell",
+        "hub-title",
+        "hub-poster",
+        "hub-captions",
+        "hub-whats-new",
+        "hub-data-tools",
+        "poster-workspace",
+        "poster-properties",
+        "poster-proof",
+        "captions-workspace",
+        "prices-table",
+        "regions-table",
+        "receipts-workspace",
+        "dashboard-overview"
+      ],
+      "source": {
+        "kind": "external",
+        "reference": "https://github.com/google/fonts/tree/main/ofl/inter",
+        "license": "SIL Open Font License 1.1, Copyright 2020 The Inter Project Authors (OFL.txt saved at public/fonts/inter/OFL.txt)",
+        "contentType": "application/octet-stream"
+      },
+      "destination": "public/fonts/inter/Inter-Variable.ttf"
+    }
+  ]
+}

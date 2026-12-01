@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "verdict": "repair",
+  "summary": "The desktop capture now holds. Row 1 ends level at both cards, the rail runs straight into Download PNG, the YouTube tab carries its labelled 64-of-100 limit bar, What's new lists only real changes, and the face (the green Date edge and the 'Ready to download' pill) shows on the first screen. The repeated facts still agree (Sat 21 Nov 2026 on the rail, 21/11/2026 in the caption and on the poster), and the DOM audits pass at both widths. One defect remains, on the phone. The poster proof renders at the desktop size inside a full-width well, so the lead block opens with a large blank grey strip.",
+  "findings": [
+    {
+      "id": "phone_proof_rendered_at_desktop_scale",
+      "severity": "major",
+      "area": "390x844 · hub-poster proof well",
+      "evidenceType": "visual_inspection",
+      "confidence": "high",
+      "evidence": "At 390 the proof well spans the card's full inner width (about x 38 to 352, y 348 to 662), but the Korosho poster inside it is drawn at about 240px square, pinned to the top-left (about x 38 to 278, y 348 to 588). That leaves an empty #2a2a2a strip of about 74px down the right side and about 74px along the bottom, the largest blank band on the phone's first screen, inside the screen's lead block. The poster's scale is initialised from the desktop size (240/1080) and corrected only by a ResizeObserver after hydration, so the server HTML and any paint before that observer fires show the wrong scale on the phone.",
+      "repair": "Make the proof's first render correct without waiting for the observer. Either keep the well at a fixed 240px square at every width and centre it in the card on the phone (so the server-rendered 240/1080 scale is always right, with the rail full-width below), or render the proof inside an <svg viewBox=\"0 0 1080 1080\" width=\"100%\"> with a 1080x1080 foreignObject, so the browser scales the poster to the well with no JS. In either case, measure in useLayoutEffect rather than relying only on the asynchronous ResizeObserver, so no paint shows a mismatched scale."
+    }
+  ]
+}

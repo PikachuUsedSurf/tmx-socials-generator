@@ -6,7 +6,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Download, Printer, Banknote, RefreshCw } from "lucide-react";
+import { ArrowLeft, Download, Printer, Banknote, RefreshCw } from "lucide-react";
+import Link from "next/link";
 import { toast } from "@/hooks/use-toast";
 import driverNames from "@/lib/constants/driver-names.json";
 
@@ -353,17 +354,24 @@ const App: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen">
+    <div>
       {/* Hidden full-size canvas used for downloads, kept outside the scaled preview wrapper */}
       <div style={{ position: "absolute", left: "-9999px", top: 0 }}>
         <Receipt id="receipt-canvas" {...receiptProps} />
       </div>
 
-      <div className="max-w-screen mx-auto">
-        <div className="grid grid-cols-1 xl:grid-cols-3 gap-4 sm:gap-6">
+      <div className="tc-objectbar">
+        <Link href="/" className="tc-btn" data-variant="icon" aria-label="Back to tools">
+          <ArrowLeft aria-hidden="true" />
+        </Link>
+        <h1>Receipts</h1>
+      </div>
+
+      <div>
+        <div className="grid grid-cols-1 xl:grid-cols-3 gap-[var(--gap)]">
           {/* Controls Panel */}
           <div className="xl:col-span-1">
-            <div className="flex flex-col gap-6">
+            <div className="flex flex-col gap-[var(--gap)]">
               <Card>
                 <CardHeader>
                   <CardTitle className="text-lg">Receipt Details</CardTitle>
@@ -444,14 +452,14 @@ const App: React.FC = () => {
                         type="button"
                         variant="ghost"
                         size="icon"
-                        className="h-6 w-6"
+                        aria-label="Pick another placeholder driver name"
                         onClick={() => setDriverTag((prev) => randomDriverName(prev))}
                       >
                         <RefreshCw className="h-3.5 w-3.5" />
                       </Button>
                     </Label>
                     <p className="text-sm text-muted-foreground mt-1">
-                      {driverTag} — randomly generated for now until confirmed
+                      {driverTag}: a placeholder name until the driver is confirmed
                     </p>
                   </div>
                 </CardContent>
