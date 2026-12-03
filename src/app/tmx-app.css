@@ -252,6 +252,76 @@ th.n .tc-sort { justify-content: flex-end; }
 .tc-stage { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 560px; padding: 24px 16px 64px; border-radius: var(--radius-well); background: var(--raised); overflow: auto; }
 .tc-stage-overlay { position: absolute; left: 16px; bottom: 12px; display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: var(--fs-small); }
 
+/* ---------- screen display: the screen on top, its running order below ---------- */
+/* the screen stays in view while the settings under it scroll */
+.tc-screen-top { position: sticky; top: calc(var(--gutter) * -1); z-index: 5; margin: calc(var(--gutter) * -1) calc(var(--gutter) * -1) 0; padding: var(--gutter) var(--gutter) 0; background: var(--ground); }
+/* a control that is scrolled or tabbed to lands below the pinned screen, never behind it */
+.tc-canvas:has(> .tc-screen-top) { --screen-height: clamp(200px, 44svh, 620px); scroll-padding-top: calc(var(--screen-height) + 80px); }
+.tc-screen-view { display: block; height: var(--screen-height, 44svh); overflow: hidden; border-radius: var(--radius-well); background: var(--surface); }
+.tc-screen-view[data-full="true"] { height: 100%; border-radius: 0; background: #000; cursor: none; }
+.tc-screen-area { position: relative; display: grid; place-items: center; width: 100%; height: 100%; overflow: hidden; }
+.tc-screen-frame { position: relative; overflow: hidden; background: #000; }
+.tc-screen-canvas { position: absolute; top: 0; left: 0; overflow: hidden; transform-origin: 0 0; pointer-events: none; }
+.tc-screen-text { display: flex; width: 100%; height: 100%; overflow: hidden; }
+.tc-screen-missing { position: absolute; inset: 0; display: grid; place-items: center; padding: 1em; background: #1c1c1c; color: #b4b4b4; text-align: center; line-height: 1.4; }
+.tc-screen-start { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 8px; color: #b4b4b4; }
+.tc-screen-stop { position: absolute; inset: 0; width: 100%; border: 0; background: transparent; cursor: pointer; }
+.tc-screen-stop:focus-visible { outline-offset: -4px; outline-color: #fff; }
+.tc-screen-bar { margin: 6px 0 8px; }
+.tc-screen-bar .tc-list-meta { min-width: 0; }
+
+/* frames over the content: white inside black, so they read on any picture */
+.tc-screen-arrange { position: absolute; inset: 0; }
+.tc-screen-box { position: absolute; padding: 0; border: 0; background: transparent; cursor: move; touch-action: none; }
+.tc-screen-box:hover { box-shadow: inset 0 0 0 1px #fff, inset 0 0 0 2px rgba(0, 0, 0, 0.6); }
+.tc-screen-box[aria-pressed="true"] { z-index: 1; box-shadow: inset 0 0 0 2px #fff, inset 0 0 0 3px rgba(0, 0, 0, 0.6); }
+.tc-screen-box:focus-visible { outline: 2px solid #fff; outline-offset: -5px; border-radius: 0; }
+.tc-screen-handle { position: absolute; right: 0; bottom: 0; width: 28px; height: 28px; cursor: nwse-resize; touch-action: none; }
+.tc-screen-handle::after { content: ""; position: absolute; right: 0; bottom: 0; width: 14px; height: 14px; background: #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.6); }
+
+/* running order: longer slides are wider; the always-on track runs under all of them */
+.tc-screen-order { display: flex; gap: 8px; margin: 0 calc(var(--card-pad) * -1); padding: 2px var(--card-pad) 10px; overflow-x: auto; }
+.tc-screen-order:empty { display: none; }
+.tc-screen-slide { position: relative; flex: none; overflow: hidden; border-radius: var(--radius-inner); background: var(--raised); }
+.tc-screen-slide[data-selected="true"] { box-shadow: 0 0 0 2px var(--text); }
+.tc-screen-slide > button { position: relative; display: block; width: 100%; padding: 0; border: 0; background: transparent; text-align: left; cursor: grab; }
+.tc-screen-slide > button:active { cursor: grabbing; }
+.tc-screen-slide > button:focus-visible { outline-offset: -3px; border-radius: var(--radius-inner); }
+.tc-screen-slide-text { display: grid; padding: 6px 10px 10px; }
+.tc-screen-thumb { display: grid; place-items: center; height: 64px; overflow: hidden; background: #000; }
+.tc-screen-thumb > span { position: relative; display: block; overflow: hidden; }
+.tc-screen-thumb-item { position: absolute; display: grid; place-items: center; overflow: hidden; color: #b4b4b4; line-height: 1.2; text-align: center; }
+.tc-screen-thumb-item > :is(img, video) { width: 100%; height: 100%; pointer-events: none; }
+.tc-screen-thumb-item > svg { width: 16px; height: 16px; }
+.tc-screen-progress { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--text); transform-origin: 0 0; transition: transform 100ms linear; }
+.tc-screen-always { display: flex; align-items: center; gap: 10px; width: 100%; min-height: var(--hit); padding: 0 14px; border: 0; border-radius: var(--radius-inner); background: var(--raised); text-align: left; cursor: pointer; }
+.tc-screen-always svg { width: 16px; height: 16px; flex: none; color: var(--muted); }
+.tc-screen-always .tc-list-title { flex: none; }
+.tc-screen-always[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--text); }
+
+/* settings */
+.tc-screen-panels { align-items: start; margin-top: var(--gap); }
+.tc-screen-fields { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 14px; align-items: start; }
+.tc-screen-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.tc-screen-wide { grid-column: 1 / -1; }
+.tc-screen-group { display: grid; gap: 10px; margin-top: 24px; }
+.tc-screen-group h3 { font-size: var(--fs-body); line-height: 20px; font-weight: 600; }
+.tc-screen-hint { color: var(--muted); font-size: var(--fs-small); line-height: 16px; }
+.tc-screen-color { padding: 6px; cursor: pointer; }
+.tc-screen-items li { display: flex; align-items: center; margin: 0 -8px; border-radius: 10px; }
+.tc-screen-items li[data-selected="true"] { background: var(--raised); }
+.tc-screen-item { display: flex; flex: 1; align-items: center; gap: 10px; min-width: 0; height: var(--hit); padding: 0 8px; border: 0; background: transparent; text-align: left; cursor: pointer; }
+.tc-screen-item svg { width: 16px; height: 16px; flex: none; color: var(--muted); }
+.tc-screen-item span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tc-screen-prices { display: grid; gap: 8px; overflow-x: auto; }
+.tc-screen-price { display: grid; grid-template-columns: minmax(120px, 1.4fr) minmax(110px, 1.2fr) minmax(72px, 0.7fr) minmax(96px, 0.9fr) minmax(88px, 0.8fr) var(--hit); gap: 8px; color: var(--muted); font-size: var(--fs-small); }
+.tc-screen-price .tc-input { font-size: var(--fs-body); }
+
+/* the display window */
+.tc-screen-play { position: fixed; inset: 0; background: #000; cursor: none; }
+.tc-screen-play[data-hint="true"] { cursor: pointer; }
+.tc-screen-play > p { position: absolute; left: 50%; bottom: 8%; padding: 10px 18px; transform: translateX(-50%); border-radius: var(--radius-control); background: rgba(0, 0, 0, 0.75); color: #fff; font-size: 18px; line-height: 24px; text-align: center; }
+
 /* ---------- states ---------- */
 .tc-skel { display: block; border-radius: 6px; background: var(--raised); }
 .tc-empty { display: grid; place-items: center; gap: 4px; min-height: 96px; padding: 16px; border: 1px dashed var(--control); border-radius: var(--radius-inner); color: var(--muted); text-align: center; }
@@ -303,6 +373,9 @@ th.n .tc-sort { justify-content: flex-end; }
   .tc-before-medium { order: -1; }
   .tc-workspace, .tc-workspace[data-cols="3"], .tc-workspace[data-resizable] { grid-template-columns: minmax(0, 1fr); gap: var(--gap); }
   .tc-col-handle { display: none; }
+  .tc-screen-bar { flex-wrap: wrap; }
+  .tc-screen-top { position: static; margin: 0; padding: 0; }
+  .tc-canvas:has(> .tc-screen-top) { --screen-height: min(44svh, 60vw); scroll-padding-top: 16px; }
   .tc-hide-medium { display: none; }
   .tc-sheet[data-side="left"] .tc-sidebar { display: flex; height: 100%; border-right: 0; }
 }

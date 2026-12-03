@@ -25,6 +25,12 @@ A comprehensive web application for generating social media content, posters, an
 - Customizable high/low prices and weights
 - Professional table layout with TMX branding
 
+### 📺 Screen Display
+- Plays pictures, GIFs, videos, text, web pages, web videos and a price ticker on a TV or LED board
+- Running order with a time and a transition for each slide, and several items on screen at once
+- Everything is saved in the browser on the computer that runs the screen
+- To connect live prices, edit `src/lib/screen/live-prices.ts`
+
 ### 🗺️ Region Codes Reference
 - Complete list of 28 Tanzanian region codes
 - Used for commodity identification and tracking

@@ -1,7 +1,7 @@
 // The tools of TMX Content Generator: one list for the sidebar, the hub, the tool switcher and the dashboard.
 
 export type ToolGroup = "Create" | "Data" | "Overview";
-export type ToolIcon = "home" | "poster" | "captions" | "prices" | "regions" | "receipts" | "dashboard";
+export type ToolIcon = "home" | "poster" | "captions" | "prices" | "regions" | "receipts" | "dashboard" | "screen";
 
 export interface Tool {
   label: string;
@@ -38,6 +38,14 @@ export const TOOLS: Tool[] = [
     icon: "captions",
     description: "YouTube titles and Facebook and Instagram captions",
     sourcePath: "src/components/SocialMediaTitleGenerator.tsx",
+  },
+  {
+    label: "Screen display",
+    href: "/screen-display",
+    group: "Create",
+    icon: "screen",
+    description: "Pictures, videos, text and prices for a TV or LED board",
+    sourcePath: "src/components/screen",
   },
   {
     label: "Commodity prices",

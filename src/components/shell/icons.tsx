@@ -3,6 +3,7 @@ import {
   Image,
   LayoutDashboard,
   MapPin,
+  MonitorPlay,
   ReceiptText,
   Table2,
   Type,
@@ -18,6 +19,7 @@ export const TOOL_ICONS: Record<ToolIcon, LucideIcon> = {
   regions: MapPin,
   receipts: ReceiptText,
   dashboard: LayoutDashboard,
+  screen: MonitorPlay,
 };
 
 /** The product mark: the maize cob from the TMX PLC logo, drawn in the accent (public/images/maize-mark.svg) */

@@ -155,6 +155,9 @@ export function AppShell({ build, children }: { build: BuildInfo; children: Reac
 
   const tool = toolForPath(pathname);
 
+  // the display window shows the screen and nothing else
+  if (pathname === "/screen-display/play") return <>{children}</>;
+
   return (
     <ShellContext.Provider value={{ collapsed, setCollapsed, openToolSwitcher }}>
       <div className="tc-app" data-collapsed={collapsed}>

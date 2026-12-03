@@ -73,7 +73,7 @@ export default async function DashboardPage() {
             </table>
           </div>
         </section>
-        {/* four 80px rows end level with the six 48px table rows */}
+        {/* four 80px rows end just above the last of the seven 48px table rows */}
         <WhatsNew commits={commits} rows={4} />
       </div>
     </>
