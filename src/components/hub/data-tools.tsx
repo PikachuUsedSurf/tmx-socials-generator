@@ -10,7 +10,7 @@ export function DataTools({ className }: { className?: string }) {
   const { openToolSwitcher } = useShell();
   const tools = TOOLS.filter((t) => t.group !== "Create");
   return (
-    <section className={`tc-card ${className ?? ""}`} aria-labelledby="data-tools-title">
+    <section className={`tc-card ${className ?? ""}`} data-guide="data-tools" aria-labelledby="data-tools-title">
       <div className="tc-card-head">
         <h2 id="data-tools-title">Data tools</h2>
       </div>

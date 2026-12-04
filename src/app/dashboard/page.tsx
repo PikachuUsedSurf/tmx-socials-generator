@@ -26,7 +26,7 @@ export default async function DashboardPage() {
       </div>
 
       <div className="tc-row-3">
-        <section className="tc-card tc-span-2 tc-table-card" aria-labelledby="tools-title">
+        <section className="tc-card tc-span-2 tc-table-card" data-guide="dashboard-tools" aria-labelledby="tools-title">
           <div className="tc-card-head">
             <h2 id="tools-title">Tools</h2>
           </div>

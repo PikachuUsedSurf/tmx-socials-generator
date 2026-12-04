@@ -8,6 +8,7 @@ import { GitCommitHorizontal, Menu, PanelLeft, Search, X } from "lucide-react";
 import { HOME, TOOLS, TOOL_GROUPS, toolForPath } from "@/lib/tools";
 import { MaizeMark, TOOL_ICONS } from "./icons";
 import { CommandMenu } from "./command-menu";
+import { Guide } from "./guide";
 import { ThemeSwitch } from "./theme-switch";
 
 interface ShellContextValue {
@@ -161,7 +162,7 @@ export function AppShell({ build, children }: { build: BuildInfo; children: Reac
   return (
     <ShellContext.Provider value={{ collapsed, setCollapsed, openToolSwitcher }}>
       <div className="tc-app" data-collapsed={collapsed}>
-        <aside className="tc-sidebar">
+        <aside className="tc-sidebar" data-guide="nav">
           <Brand />
           <SidebarNav pathname={pathname} />
           <div className="tc-sidebar-foot">
@@ -187,6 +188,7 @@ export function AppShell({ build, children }: { build: BuildInfo; children: Reac
                 ref={menuButton}
                 className="tc-btn tc-menu-btn"
                 data-variant="icon"
+                data-guide="nav"
                 aria-label="Open the menu"
                 aria-expanded={menuOpen}
                 onClick={() => setMenuOpen(true)}
@@ -206,7 +208,7 @@ export function AppShell({ build, children }: { build: BuildInfo; children: Reac
               </nav>
             </div>
 
-            <button type="button" className="tc-search" onClick={showSwitcher} aria-label="Find a tool">
+            <button type="button" className="tc-search" data-guide="search" onClick={showSwitcher} aria-label="Find a tool">
               <Search aria-hidden="true" />
               <span>Find a tool</span>
               <kbd>Ctrl K</kbd>
@@ -214,6 +216,7 @@ export function AppShell({ build, children }: { build: BuildInfo; children: Reac
 
             <div className="tc-topbar-right">
               <div className="tc-switcher">
+                <Guide key={pathname} pathname={pathname} />
                 <ThemeSwitch />
                 <BuildSwitcher build={build} />
               </div>

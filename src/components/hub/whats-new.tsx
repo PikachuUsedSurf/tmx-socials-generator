@@ -26,7 +26,7 @@ export function WhatsNew({
   };
 
   return (
-    <section className={`tc-card ${className ?? ""}`} aria-labelledby="whats-new-title">
+    <section className={`tc-card ${className ?? ""}`} data-guide="whats-new" aria-labelledby="whats-new-title">
       <div className="tc-card-head">
         <h2 id="whats-new-title">What&apos;s new</h2>
         <a className="tc-link" href={COMMITS_PAGE_URL} target="_blank" rel="noopener noreferrer">

@@ -59,7 +59,7 @@ export default function RegionCodesPage() {
 
       {/* 408px of table (a 40px header and 7.5 rows) ends level with the lot code card; a filtered list shrinks to its rows */}
       <div className="tc-row-3" style={{ alignItems: "start" }}>
-        <section className="tc-card tc-span-2 tc-table-card" aria-labelledby="regions-title">
+        <section className="tc-card tc-span-2 tc-table-card" data-guide="regions" aria-labelledby="regions-title">
           <div className="tc-card-head">
             <h2 id="regions-title">
               Regions{" "}
@@ -121,7 +121,7 @@ export default function RegionCodesPage() {
           </div>
         </section>
 
-        <section className="tc-card tc-before-medium" aria-labelledby="builder-title">
+        <section className="tc-card tc-before-medium" data-guide="lot-code" aria-labelledby="builder-title">
           <div className="tc-card-head">
             <h2 id="builder-title">Lot code</h2>
           </div>

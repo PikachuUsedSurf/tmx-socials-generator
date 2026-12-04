@@ -381,17 +381,20 @@ const App: React.FC = () => {
           {posterStatus.label}
         </span>
         <span className="tc-spacer" />
-        <Segmented
-          label="Poster language"
-          options={[
-            { value: "sw", label: "Kiswahili" },
-            { value: "en", label: "English" },
-          ]}
-          value={language}
-          onChange={setLanguage}
-        />
+        <div data-guide="poster-language" style={{ display: "flex" }}>
+          <Segmented
+            label="Poster language"
+            options={[
+              { value: "sw", label: "Kiswahili" },
+              { value: "en", label: "English" },
+            ]}
+            value={language}
+            onChange={setLanguage}
+          />
+        </div>
         <span className="tc-divider tc-hide-compact" />
         <Button
+          data-guide="poster-download"
           onClick={handleDownload}
           disabled={isDownloading || !crop}
           title={crop ? undefined : "Pick a crop first"}
@@ -414,7 +417,7 @@ const App: React.FC = () => {
           }
         >
           {/* Details panel: locations & crop, always shown — every option visible, nothing to scroll */}
-          <Card>
+          <Card data-guide="poster-auction">
             <CardHeader>
               <CardTitle className="text-lg">Audience &amp; crop</CardTitle>
             </CardHeader>
@@ -497,7 +500,7 @@ const App: React.FC = () => {
           />
 
           {/* Preview well: the zone switcher above a click-to-edit poster, flat on the raised step */}
-          <div className="tc-stage">
+          <div className="tc-stage" data-guide="poster-preview">
             <div style={{ marginBottom: 16, maxWidth: "100%", overflowX: "auto" }}>
               <Segmented
                 label="Part of the poster to edit"
@@ -549,7 +552,7 @@ const App: React.FC = () => {
           {/* Properties panel, bound to the selected part of the poster */}
           <div className="flex flex-col gap-3 min-w-0">
             {/* Properties panel: bound to whatever is selected */}
-            <Card>
+            <Card data-guide="poster-settings">
               <CardContent className="pt-6">
               {selectedZone === null && (
                 <div className="text-sm text-muted-foreground leading-relaxed">

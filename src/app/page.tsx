@@ -33,7 +33,7 @@ export default async function Home() {
           )}
           <HubSampleNotice />
         </div>
-        <div className="tc-actions">
+        <div className="tc-actions" data-guide="hub-start">
           <Link href="/social-media-generator" className="tc-btn">
             <Type aria-hidden="true" />
             Write captions

@@ -136,7 +136,7 @@ export function PosterProofCard() {
   const ready = st.tone === "positive";
 
   return (
-    <section className="tc-card tc-span-2" aria-labelledby="hub-poster-title">
+    <section className="tc-card tc-span-2" data-guide="hub-poster" aria-labelledby="hub-poster-title">
       <div className="tc-card-head">
         <h2 id="hub-poster-title">
           Quick Social media poster <span className="tc-pill" data-tone={st.tone}>{st.label}</span>

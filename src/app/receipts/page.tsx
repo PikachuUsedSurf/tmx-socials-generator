@@ -372,7 +372,7 @@ const App: React.FC = () => {
           {/* Controls Panel */}
           <div className="xl:col-span-1">
             <div className="flex flex-col gap-[var(--gap)]">
-              <Card>
+              <Card data-guide="receipt-details">
                 <CardHeader>
                   <CardTitle className="text-lg">Receipt Details</CardTitle>
                 </CardHeader>
@@ -465,7 +465,7 @@ const App: React.FC = () => {
                 </CardContent>
               </Card>
 
-              <Card>
+              <Card data-guide="receipt-save">
                 <CardContent className="pt-6 flex flex-col gap-3">
                   <Button
                     onClick={handleDownload}
@@ -493,7 +493,7 @@ const App: React.FC = () => {
 
           {/* Receipt Preview */}
           <div className="xl:col-span-2 xl:sticky xl:top-6 xl:self-start">
-            <Card>
+            <Card data-guide="receipt-preview">
               <CardHeader>
                 <CardTitle className="text-lg">Receipt Preview</CardTitle>
               </CardHeader>

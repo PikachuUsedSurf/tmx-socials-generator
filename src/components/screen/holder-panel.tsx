@@ -51,7 +51,7 @@ export function HolderPanel({
   // the list reads like the screen: what is in front comes first
   const frontFirst = [...items].reverse();
   return (
-    <section className="tc-card" aria-labelledby="screen-holder">
+    <section className="tc-card" data-guide="screen-slide" aria-labelledby="screen-holder">
       <div className="tc-card-head">
         <h2 id="screen-holder">{slide ? `Slide ${number}` : "Always on"}</h2>
         {slide && (

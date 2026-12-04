@@ -33,7 +33,7 @@ export function CaptionsCard() {
   const over = platform === "youtube" ? text.length - YOUTUBE_TITLE_MAX_LENGTH : 0;
 
   return (
-    <section className="tc-card" aria-labelledby="hub-captions-title">
+    <section className="tc-card" data-guide="hub-captions" aria-labelledby="hub-captions-title">
       <div className="tc-card-head">
         <h2 id="hub-captions-title">Content generator</h2>
       </div>

@@ -66,7 +66,7 @@ export default function SocialMediaTitleGenerator() {
   return (
     <div className="tc-card">
       <div className="flex flex-col gap-4">
-        <div>
+        <div data-guide="captions-locations">
           <Label htmlFor="location">Locations</Label>
           <div className="tc-chips">
             {AVAILABLE_LOCATIONS.map((location) => (
@@ -80,7 +80,7 @@ export default function SocialMediaTitleGenerator() {
           </div>
         </div>
 
-        <div>
+        <div data-guide="captions-crop">
           <Label>Crop</Label>
           <div className="tc-chips">
             {CROPS.map((cropName) => (
@@ -94,7 +94,7 @@ export default function SocialMediaTitleGenerator() {
           </div>
         </div>
 
-        <div>
+        <div data-guide="captions-date">
           <Label htmlFor="date">Date</Label>
           <Input
             type="date"
@@ -103,7 +103,7 @@ export default function SocialMediaTitleGenerator() {
             onChange={(e) => setDate(e.target.value)}
           />
         </div>
-        <Button onClick={generateContent} className="w-full">
+        <Button data-guide="captions-generate" onClick={generateContent} className="w-full">
           Generate Content
         </Button>
         {generatedContent && (

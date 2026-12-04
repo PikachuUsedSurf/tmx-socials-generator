@@ -172,7 +172,7 @@ export function Editor({ show }: { show: Show }) {
   return (
     <>
       <div className="tc-screen-top">
-        <div ref={view} className="tc-screen-view" data-full={full}>
+        <div ref={view} className="tc-screen-view" data-guide="screen-preview" data-full={full}>
           <Stage show={show} slide={player.slide} elapsed={player.elapsed} playing={player.playing} sound={full} editing={!full}>
             {arranging && (
               <Arrange items={items} selectedId={item?.id ?? null} onSelect={(id) => select(holder, id)} onChange={(id, box) => changeItem(id, { box })} />
@@ -192,7 +192,7 @@ export function Editor({ show }: { show: Show }) {
         <div className="tc-objectbar tc-screen-bar">
           <h1>Screen display</h1>
           <span className="tc-divider" aria-hidden="true" />
-          <div style={{ display: "flex" }}>
+          <div data-guide="screen-playback" style={{ display: "flex" }}>
             <button type="button" className="tc-btn" data-variant="icon" aria-label="Previous slide" disabled={noSlides} onClick={() => step(-1)}>
               <SkipBack aria-hidden="true" />
             </button>
@@ -210,7 +210,7 @@ export function Editor({ show }: { show: Show }) {
           </span>
           <span className="tc-spacer" />
           <Popover>
-            <PopoverTrigger className="tc-btn tc-num" data-variant="ghost" aria-label={`Screen size, ${show.width} by ${show.height} pixels`}>
+            <PopoverTrigger className="tc-btn tc-num" data-variant="ghost" data-guide="screen-size" aria-label={`Screen size, ${show.width} by ${show.height} pixels`}>
               <Ratio aria-hidden="true" />
               {show.width} × {show.height}
             </PopoverTrigger>
@@ -238,7 +238,7 @@ export function Editor({ show }: { show: Show }) {
             <Maximize aria-hidden="true" />
             Full screen
           </button>
-          <a className="tc-btn" data-variant="primary" href="/screen-display/play" target="tmx-screen" onClick={openDisplay} title="Opens a window to drag onto the TV or second monitor">
+          <a className="tc-btn" data-variant="primary" data-guide="screen-open" href="/screen-display/play" target="tmx-screen" onClick={openDisplay} title="Opens a window to drag onto the TV or second monitor">
             <MonitorUp aria-hidden="true" />
             Open display
           </a>
@@ -252,7 +252,7 @@ export function Editor({ show }: { show: Show }) {
         </div>
       )}
 
-      <section className="tc-card" aria-labelledby="screen-order" hidden={empty}>
+      <section className="tc-card" data-guide="screen-order" aria-labelledby="screen-order" hidden={empty}>
         <div className="tc-card-head">
           <h2 id="screen-order">
             Running order
@@ -290,7 +290,7 @@ export function Editor({ show }: { show: Show }) {
           onAdd={(type) => add(newItem(type), holder)}
           onFiles={(files) => void addFiles(files, holder)}
         />
-        <section className="tc-card tc-span-2" aria-labelledby="screen-item">
+        <section className="tc-card tc-span-2" data-guide="screen-item" aria-labelledby="screen-item">
           <div className="tc-card-head">
             <h2 id="screen-item">{item ? ITEM_LABELS[item.type] : "Settings"}</h2>
           </div>

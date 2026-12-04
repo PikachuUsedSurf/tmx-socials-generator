@@ -31,6 +31,11 @@ A comprehensive web application for generating social media content, posters, an
 - Everything is saved in the browser on the computer that runs the screen
 - To connect live prices, edit `src/lib/screen/live-prices.ts`
 
+### ❔ Guide
+- Lights up each part of a page in turn and explains what it does
+- Opens by itself on the first visit, and from the ? button on every page
+- To change what it says, edit `src/lib/guide.ts`
+
 ### 🗺️ Region Codes Reference
 - Complete list of 28 Tanzanian region codes
 - Used for commodity identification and tracking

@@ -364,6 +364,15 @@ th.n .tc-sort { justify-content: flex-end; }
 .tc-field-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
 .tc-sheet-body .tc-field-pair .tc-field { grid-template-columns: minmax(0, 1fr); margin-top: 0; }
 .tc-sheet-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 14px; border-top: 1px solid var(--border); }
+/* the guide: one part of the page stays lit inside the ring, and the ring's shadow dims the rest */
+.tc-guide-ring { position: fixed; z-index: 40; border-radius: calc(var(--radius-card) + 6px); box-shadow: 0 0 0 2px var(--text), 0 0 0 200vmax var(--scrim); pointer-events: none; animation: tc-fade var(--t-ui) var(--ease-out); transition: left var(--t-ui) var(--ease-out), top var(--t-ui) var(--ease-out), width var(--t-ui) var(--ease-out), height var(--t-ui) var(--ease-out); }
+.tc-guide { position: fixed; z-index: 50; width: min(340px, calc(100vw - 16px)); padding: 18px 10px 10px 20px; border-radius: var(--radius-well); background: var(--float); box-shadow: var(--shadow-float); animation: tc-fade var(--t-ui) var(--ease-out); transition: left var(--t-ui) var(--ease-out), top var(--t-ui) var(--ease-out); }
+.tc-guide:focus-visible { outline: none; }
+.tc-guide h2 { padding-right: 40px; font-size: var(--fs-section); line-height: 24px; font-weight: 600; }
+.tc-guide p { margin-top: 4px; padding-right: 10px; color: var(--muted); }
+.tc-guide-foot { display: flex; align-items: center; gap: 4px; margin-top: 10px; }
+.tc-guide-foot span { margin-right: auto; color: var(--faint); font-size: var(--fs-small); }
+.tc-guide > .tc-btn { position: absolute; top: 8px; right: 8px; }
 @keyframes tc-fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes tc-rise { from { opacity: 0; transform: translate(-50%, 8px); } to { opacity: 1; transform: translate(-50%, 0); } }
 @keyframes tc-slide-in-right { from { transform: translateX(24px); opacity: 0; } to { transform: none; opacity: 1; } }
@@ -396,6 +405,8 @@ th.n .tc-sort { justify-content: flex-end; }
   .tc-search { width: var(--hit); padding: 0; justify-content: center; }
   .tc-search::before { inset: 4px; box-shadow: none; background: transparent; }
   .tc-search span, .tc-search kbd { display: none; }
+  /* the page name needs the room, and the menu has the build too */
+  .tc-topbar .tc-build { display: none; }
   .tc-crumbs > :not([aria-current]) { display: none; }
   .tc-canvas { padding: 16px; }
   .tc-title-row { flex-direction: column; }

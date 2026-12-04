@@ -330,6 +330,7 @@ export default function CommodityPriceGenerator() {
           <button
             type="button"
             className="tc-btn"
+            data-guide="prices-add"
             onClick={addRow}
             disabled={rows.length >= MAX_LOTS}
             title={rows.length >= MAX_LOTS ? "The price sheet fits 4 lots" : undefined}
@@ -337,7 +338,7 @@ export default function CommodityPriceGenerator() {
             <Plus aria-hidden="true" />
             Add lot
           </button>
-          <button type="button" className="tc-btn tc-hide-compact" onClick={() => copy("table", tableText(), "Price table")}>
+          <button type="button" className="tc-btn tc-hide-compact" data-guide="prices-copy" onClick={() => copy("table", tableText(), "Price table")}>
             {copiedKey === "table" ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />}
             {copiedKey === "table" ? "Copied" : "Copy table"}
           </button>
@@ -345,6 +346,7 @@ export default function CommodityPriceGenerator() {
             type="button"
             className="tc-btn"
             data-variant="primary"
+            data-guide="prices-download"
             onClick={onDownload}
             disabled={saving || rows.length === 0}
           >
@@ -354,7 +356,7 @@ export default function CommodityPriceGenerator() {
         </div>
       </div>
 
-      <section className="tc-card tc-table-card" aria-labelledby="lots-title">
+      <section className="tc-card tc-table-card" data-guide="prices-lots" aria-labelledby="lots-title">
         <div className="tc-card-head">
           <h2 id="lots-title">
             Lots{" "}
@@ -376,7 +378,7 @@ export default function CommodityPriceGenerator() {
                 onChange={(e) => setQuery(e.target.value)}
               />
             </div>
-            <button type="button" className="tc-btn tc-hide-compact" data-variant="ghost" onClick={newSheet}>
+            <button type="button" className="tc-btn tc-hide-compact" data-variant="ghost" data-guide="prices-new" onClick={newSheet}>
               New sheet
             </button>
           </div>
