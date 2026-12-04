@@ -175,6 +175,15 @@
 .tc-kv-row dt { color: var(--muted); white-space: nowrap; }
 .tc-kv-row dd { min-width: 0; overflow: hidden; color: var(--text); text-align: right; text-overflow: ellipsis; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .tc-kv-row dd.tc-missing { color: var(--faint); }
+/* a value that opens the quick poster dialog: the whole row is the target, and plain values keep the same right edge */
+.tc-kv-row dd:not(:has(.tc-kv-edit)) { padding-right: 16px; }
+.tc-kv-edit { display: flex; align-items: center; justify-content: flex-end; gap: 2px; width: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; }
+.tc-kv-edit::after { content: ""; position: absolute; inset: 0; border-radius: 8px; }
+.tc-kv-edit span { overflow: hidden; text-overflow: ellipsis; text-underline-offset: 3px; }
+.tc-kv-edit svg { width: 14px; height: 14px; flex: none; color: var(--faint); }
+.tc-kv-edit:hover span { text-decoration: underline; }
+.tc-kv-edit:focus-visible { outline: none; }
+.tc-kv-edit:focus-visible::after { box-shadow: inset 0 0 0 2px var(--text); }
 /* the 3px TMX-green edge marks the field to look at: the first missing one, or the one being edited */
 .tc-kv-row[data-active="true"]::before { content: ""; position: absolute; left: 0; top: 6px; bottom: 6px; width: 3px; border-radius: 2px; background: var(--accent); }
 
@@ -333,6 +342,7 @@ th.n .tc-sort { justify-content: flex-end; }
 .tc-scrim[data-state="open"] { animation: tc-fade var(--t-ui) var(--ease-out); }
 .tc-dialog { position: fixed; left: 50%; top: 96px; z-index: 50; width: min(560px, calc(100vw - 32px)); max-height: calc(100svh - 128px); overflow: hidden; transform: translateX(-50%); border-radius: var(--radius-well); background: var(--float); box-shadow: var(--shadow-float); }
 .tc-dialog[data-state="open"] { animation: tc-rise var(--t-ui) var(--ease-out); }
+.tc-dialog-form { display: flex; flex-direction: column; max-height: inherit; }
 .tc-dialog-input { display: flex; align-items: center; gap: 10px; padding: 0 16px; border-bottom: 1px solid var(--border); }
 .tc-dialog-input svg { width: 16px; height: 16px; flex: none; color: var(--faint); }
 .tc-dialog-input input { flex: 1; height: 52px; border: 0; background: transparent; color: var(--text); outline: none; }
@@ -351,6 +361,8 @@ th.n .tc-sort { justify-content: flex-end; }
 .tc-sheet-head h2 { font-size: var(--fs-section); font-weight: 600; }
 .tc-sheet-body { flex: 1; overflow: auto; padding: 22px; }
 .tc-sheet-body .tc-field + .tc-field { margin-top: 16px; }
+.tc-field-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
+.tc-sheet-body .tc-field-pair .tc-field { grid-template-columns: minmax(0, 1fr); margin-top: 0; }
 .tc-sheet-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 14px; border-top: 1px solid var(--border); }
 @keyframes tc-fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes tc-rise { from { opacity: 0; transform: translate(-50%, 8px); } to { opacity: 1; transform: translate(-50%, 0); } }
@@ -391,7 +403,7 @@ th.n .tc-sort { justify-content: flex-end; }
   .tc-actions > * { flex: 1; }
   .tc-proof { grid-template-columns: minmax(0, 1fr); }
   .tc-proof-well { width: 100%; }
-  .tc-kv-row { min-height: 40px; }
+  .tc-kv-row { min-height: var(--hit); }
   .tc-list-row { min-height: 72px; }
   .tc-hide-compact { display: none; }
   .tc-objectbar { flex-wrap: wrap; }

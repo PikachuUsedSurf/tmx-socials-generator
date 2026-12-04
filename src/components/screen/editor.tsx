@@ -158,7 +158,13 @@ export function Editor({ show }: { show: Show }) {
       toast({ title: "This browser didn't allow full screen", description: "Use Open display instead, then press F11." });
     });
   };
-  const openDisplay = () => window.open("/screen-display/play", "tmx-screen", "popup,width=1280,height=720");
+  const openDisplay = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    const display = window.open(e.currentTarget.href, e.currentTarget.target, "popup,width=1280,height=720");
+    // when the browser blocks the window, the link itself still opens the display in a tab
+    if (!display) return;
+    e.preventDefault();
+    display.focus();
+  };
 
   const arranging = !full && (!player.playing || holder === ALWAYS);
   const noSlides = slides.length === 0;
@@ -232,10 +238,10 @@ export function Editor({ show }: { show: Show }) {
             <Maximize aria-hidden="true" />
             Full screen
           </button>
-          <button type="button" className="tc-btn" data-variant="primary" disabled={empty} onClick={openDisplay} title="Opens a window to drag onto the TV or second monitor">
+          <a className="tc-btn" data-variant="primary" href="/screen-display/play" target="tmx-screen" onClick={openDisplay} title="Opens a window to drag onto the TV or second monitor">
             <MonitorUp aria-hidden="true" />
             Open display
-          </button>
+          </a>
         </div>
       </div>
 

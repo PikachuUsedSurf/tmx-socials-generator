@@ -1,18 +1,24 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { toPng } from "html-to-image";
-import { Download } from "lucide-react";
+import { ChevronRight, Download } from "lucide-react";
 import { PosterCanvas } from "@/components/poster";
 import { toast } from "@/hooks/use-toast";
 import { POSTER_HEIGHT, POSTER_WIDTH } from "@/lib/types";
 import { CROP_NAMES_EN, CROP_TRANSLATIONS_SW } from "@/lib/constants/crops";
 import { toCamelCase } from "@/lib/utils/formatting";
 import { buildPosterState, ScaledPoster } from "./poster-proof";
+import { QuickPosterDialog, type QuickField } from "./quick-poster-dialog";
 import { useHubDraft, type HubDraft } from "./use-draft";
 
-type FieldKey = "crop" | "locations" | "date" | "time" | "language" | "size";
+type FieldKey = QuickField | "language" | "size";
+
+/** Every download saves the poster in both languages, whichever one the card shows */
+const DOWNLOAD_LANGUAGES = ["sw", "en"] as const;
+
+const isQuickField = (key: FieldKey): key is QuickField => key !== "language" && key !== "size";
 
 function formatDate(iso: string) {
   if (!iso) return "";
@@ -56,6 +62,8 @@ function status(draft: HubDraft): { tone: "positive" | "warning"; label: string 
 export function PosterProofCard() {
   const draft = useHubDraft();
   const [saving, setSaving] = useState(false);
+  const [editing, setEditing] = useState<QuickField | null>(null);
+  const openedFrom = useRef<HTMLElement | null>(null);
 
   const state = useMemo(
     () => (draft ? buildPosterState(draft.locations, draft.crop, draft.date, draft.time, draft.language) : null),
@@ -65,29 +73,35 @@ export function PosterProofCard() {
   const download = async () => {
     if (!draft || !draft.crop) return;
     setSaving(true);
-    const name = draft.language === "sw" ? CROP_TRANSLATIONS_SW[draft.crop] : CROP_NAMES_EN[draft.crop];
-    const filename = `poster_${name.toLowerCase().replace(" ", "_")}_${draft.language}.png`;
     try {
-      // the full-size copy below is rendered off screen while saving
+      // the full-size copies below are rendered off screen while saving
       await new Promise((r) => setTimeout(r, 300));
-      const el = document.getElementById("hub-download-poster");
-      if (!el) throw new Error("poster not rendered");
-      const dataUrl = await toPng(el, {
-        width: POSTER_WIDTH,
-        height: POSTER_HEIGHT,
-        canvasWidth: POSTER_WIDTH,
-        canvasHeight: POSTER_HEIGHT,
-        pixelRatio: 1,
-        skipAutoScale: true,
-        cacheBust: true,
-      });
-      const link = document.createElement("a");
-      link.download = filename;
-      link.href = dataUrl;
-      link.click();
-      toast({ title: `${filename} downloaded` });
+      // capture both before saving either, so a failure never leaves half a pair
+      const files: { name: string; url: string }[] = [];
+      for (const lang of DOWNLOAD_LANGUAGES) {
+        const el = document.getElementById(`hub-download-${lang}`);
+        if (!el) throw new Error("poster not rendered");
+        const url = await toPng(el, {
+          width: POSTER_WIDTH,
+          height: POSTER_HEIGHT,
+          canvasWidth: POSTER_WIDTH,
+          canvasHeight: POSTER_HEIGHT,
+          pixelRatio: 1,
+          skipAutoScale: true,
+          cacheBust: true,
+        });
+        const crop = lang === "sw" ? CROP_TRANSLATIONS_SW[draft.crop] : CROP_NAMES_EN[draft.crop];
+        files.push({ name: `poster_${crop.toLowerCase().replace(" ", "_")}_${lang}.png`, url });
+      }
+      for (const file of files) {
+        const link = document.createElement("a");
+        link.download = file.name;
+        link.href = file.url;
+        link.click();
+      }
+      toast({ title: "Swahili and English posters downloaded" });
     } catch {
-      toast({ title: "Couldn't save the poster. Try again.", variant: "destructive" });
+      toast({ title: "Couldn't save the posters. Try again.", variant: "destructive" });
     } finally {
       setSaving(false);
     }
@@ -125,11 +139,8 @@ export function PosterProofCard() {
     <section className="tc-card tc-span-2" aria-labelledby="hub-poster-title">
       <div className="tc-card-head">
         <h2 id="hub-poster-title">
-          Social media poster <span className="tc-pill" data-tone={st.tone}>{st.label}</span>
+          Quick Social media poster <span className="tc-pill" data-tone={st.tone}>{st.label}</span>
         </h2>
-        <Link href="/social-media-poster" className="tc-btn">
-          Open poster
-        </Link>
       </div>
       <div className="tc-proof">
         <ScaledPoster
@@ -138,10 +149,28 @@ export function PosterProofCard() {
         />
         <div>
           <dl className="tc-kv">
-            {fieldRows.map((row) => (
-              <div key={row.key} className="tc-kv-row" data-active={row.key === activeKey}>
-                <dt>{row.label}</dt>
-                <dd className={row.value ? undefined : "tc-missing"}>{row.value || row.missing}</dd>
+            {fieldRows.map(({ key, label, value, missing }) => (
+              <div key={key} className="tc-kv-row" data-active={key === activeKey}>
+                <dt>{label}</dt>
+                <dd className={value ? undefined : "tc-missing"}>
+                  {isQuickField(key) ? (
+                    <button
+                      type="button"
+                      className="tc-kv-edit"
+                      aria-haspopup="dialog"
+                      aria-label={`${label}: ${value || missing}`}
+                      onClick={(e) => {
+                        openedFrom.current = e.currentTarget;
+                        setEditing(key);
+                      }}
+                    >
+                      <span>{value || missing}</span>
+                      <ChevronRight aria-hidden="true" />
+                    </button>
+                  ) : (
+                    value
+                  )}
+                </dd>
               </div>
             ))}
           </dl>
@@ -152,7 +181,7 @@ export function PosterProofCard() {
               data-variant="ghost"
               onClick={download}
               disabled={!ready || saving}
-              title={ready ? undefined : `${st.label}: open the poster to finish it`}
+              title={ready ? undefined : `${st.label}: add it in the list above`}
             >
               <Download aria-hidden="true" />
               {saving ? "Saving…" : "Download PNG"}
@@ -160,9 +189,16 @@ export function PosterProofCard() {
           </div>
         </div>
       </div>
+      <QuickPosterDialog draft={draft} field={editing} onClose={() => setEditing(null)} returnTo={openedFrom} />
       {saving && (
         <div style={{ position: "absolute", left: -9999, top: 0 }} aria-hidden="true">
-          <PosterCanvas {...state} id="hub-download-poster" />
+          {DOWNLOAD_LANGUAGES.map((lang) => (
+            <PosterCanvas
+              key={lang}
+              {...buildPosterState(draft.locations, draft.crop, draft.date, draft.time, lang)}
+              id={`hub-download-${lang}`}
+            />
+          ))}
         </div>
       )}
     </section>

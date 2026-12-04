@@ -19,7 +19,8 @@ export function buildPosterState(
   let state: PosterState = structuredClone(DEFAULT_POSTER_STATE);
   if (crop) {
     const image = CROP_BACKGROUND_IMAGES[crop]?.[0]?.url;
-    if (image) state.backgroundImage = image;
+    // crops still waiting for a photo point at a missing placeholder, which would fail the download
+    if (image) state.backgroundImage = image.startsWith("/placeholder") ? "" : image;
   }
   if (locations.length > 0 && crop && date && time) {
     state = mergeContentIntoState(state, generatePosterContent(locations, crop, date, time, language));
