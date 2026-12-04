@@ -512,7 +512,7 @@ const App: React.FC = () => {
 
             <div
               ref={previewContainerRef}
-              className="relative z-10 w-full max-w-[760px] mx-auto"
+              className="relative z-10 w-full min-h-0 max-w-[760px] mx-auto"
               style={{ aspectRatio: "1 / 1" }}
             >
               <div className="w-full h-full flex justify-center items-center overflow-hidden">
